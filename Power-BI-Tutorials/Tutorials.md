@@ -150,7 +150,7 @@ comment
 
 💡 **Power BI Report builder** allows for the creation of **paginated reports** in the Power BI Service.
 
-💡**Terminology**: The excel workbook called `Sample Superstore` is our **data source**, once you bring the data into power BI desktop it's known as a `dataset`.
+💡**Terminology**: We can use +80 types of **data sources**, including CSV files, Excel workbooks, websites, and databases. When we import data from one of these sources into Power BI Desktop, it becomes part of a **semantic model** (formerly called a **dataset**).
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{purple}{\text{CSV file}}$$
