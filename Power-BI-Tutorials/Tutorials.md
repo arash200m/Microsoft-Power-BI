@@ -17,6 +17,7 @@ comment
 - [References](#colororangetextReferences)
 - [Module 1 - Fundemental](#colorpurpletextModule-1---Fundemental)
   - [Lesson 2 - Power BI Apps and Services](#colorpurpletextLesson-2---Power-BI-Apps-and-Services)
+  - [CSV file](#colorpurpletextCSV-file)
   - [Bring data table from website](#colorpurpletextBring-data-table-from-website)
   - [Splash Screen](#colorpurpletextSplash-Screen)
   - [Power BI Desktop Visualizations pane](#colororangetextPower-BI-Desktop-Visualizations-pane)
@@ -150,6 +151,31 @@ comment
 
 💡**Terminology**: The excel workbook called `Sample Superstore` is our **data source**, once you bring the data into power BI desktop it's known as a `dataset`.
 
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{purple}{\text{CSV file}}$$
+
+💡**Terminology**: A **CSV (Comma-Separated Values)** file is a plain text file that stores tabular data, where each line is a row and commas separate individual column values. It typically uses the .csv extension and often starts with a header row listing column names.
+
+## Sample Customers CSV file
+
+| Customer ID | First Name | Last Name | Email | City | Status |
+| --- | --- | --- | --- | --- | --- |
+| 101 | Mia | Carter | mia.carter@example.com | Wollongong | Active |
+| 102 | Noah | Patel | noah.patel@example.com | Sydney | Active |
+| 103 | Isla | Nguyen | isla.nguyen@example.com | Melbourne | Inactive |
+| 104 | Leo | Wilson | leo.wilson@example.com | Brisbane | Active |
+| 105 | Ava | Haddad | ava.haddad@example.com | Adelaide | Pending |
+
+## Inside CSV file
+
+```text
+Customer ID,First Name,Last Name,Email,City,Status
+101,Mia,Carter,mia.carter@example.com,Wollongong,Active
+102,Noah,Patel,noah.patel@example.com,Sydney,Active
+103,Isla,Nguyen,isla.nguyen@example.com,Melbourne,Inactive
+104,Leo,Wilson,leo.wilson@example.com,Brisbane,Active
+105,Ava,Haddad,ava.haddad@example.com,Adelaide,Pending
+```
 <!-----------------------------------------------------------------------------------------><hr /> 
 
 - [x] Update or delete relationships when refreshing data
