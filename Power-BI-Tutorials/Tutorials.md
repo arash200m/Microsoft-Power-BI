@@ -18,6 +18,7 @@ comment
 - [Module 1 - Fundemental](#colorpurpletextModule-1---Fundemental)
   - [Lesson 2 - Power BI Apps and Services](#colorpurpletextLesson-2---Power-BI-Apps-and-Services)
   - [CSV file](#colorpurpletextCSV-file)
+  - [Update or delete relationships when refreshing data](#colorpurpletextUpdate-or-delete-relationships-when-refreshing-data)
   - [Bring data table from website](#colorpurpletextBring-data-table-from-website)
   - [Splash Screen](#colorpurpletextSplash-Screen)
   - [Power BI Desktop Visualizations pane](#colororangetextPower-BI-Desktop-Visualizations-pane)
@@ -154,7 +155,7 @@ comment
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{purple}{\text{CSV file}}$$
 
-💡**Terminology**: A **CSV (Comma-Separated Values)** file is a plain text file that stores tabular data, where each line is a row and commas separate individual column values. It typically uses the .csv extension and often starts with a header row listing column names.
+💡A **CSV (Comma-Separated Values)** file is a plain text file that stores tabular data, where each line is a row and commas separate individual column values. It typically uses the .csv extension and often starts with a header row listing column names.
 
 ## Sample Customers CSV file
 
@@ -177,6 +178,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 105,Ava,Haddad,ava.haddad@example.com,Adelaide,Pending
 ```
 <!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{purple}{\text{Update or delete relationships when refreshing data}}$$
 
 - [x] Update or delete relationships when refreshing data
 
