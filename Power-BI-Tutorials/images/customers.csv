@@ -1,0 +1,6 @@
+Customer ID,First Name,Last Name,Email,City,Status
+101,Mia,Carter,mia.carter@example.com,Wollongong,Active
+102,Noah,Patel,noah.patel@example.com,Sydney,Active
+103,Isla,Nguyen,isla.nguyen@example.com,Melbourne,Inactive
+104,Leo,Wilson,leo.wilson@example.com,Brisbane,Active
+105,Ava,Haddad,ava.haddad@example.com,Adelaide,Pending
