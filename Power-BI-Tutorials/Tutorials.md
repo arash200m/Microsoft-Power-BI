@@ -230,7 +230,12 @@ Customer ID,First Name,Last Name,Email,City,Status
 ![PowerBI-Visualization-Pane](images/02-PowerBI-Visualization-Pane.png)
 
 ---
+## Views
 
+- Report View
+- Data View
+- Model View
+- 
 ![03-PowerBI-LeftPane.png](images/03-PowerBI-LeftPane.png)
 
 <!-----------------------------------------------------------------------------------------><hr /> 
