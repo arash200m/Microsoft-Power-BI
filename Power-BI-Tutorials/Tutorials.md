@@ -238,6 +238,13 @@ Customer ID,First Name,Last Name,Email,City,Status
 - 
 ![03-PowerBI-LeftPane.png](images/03-PowerBI-LeftPane.png)
 
+#### Report view comes with these three panes.
+
+- Filters pane
+- Visualizations pane
+- Fields pane
+
+
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{orange}{\text{Data Types}}$$
 **A**   
