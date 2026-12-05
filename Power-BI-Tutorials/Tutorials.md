@@ -22,6 +22,7 @@ comment
   - [Bring data table from website](#colorpurpletextBring-data-table-from-website)
   - [Splash Screen](#colorpurpletextSplash-Screen)
   - [Power BI Desktop Visualizations pane](#colororangetextPower-BI-Desktop-Visualizations-pane)
+  - [Views](#Views)
   - [Data Types](#colororangetextData-Types)
   - [🏷️Power BI Data Categories](#colorpurpletextPower-BI-Data-Categories)
 - [Power Query](#colororangetextPower-Query)
