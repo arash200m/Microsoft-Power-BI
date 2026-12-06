@@ -802,6 +802,8 @@ Power Query records each cleaning action under **Applied Steps**. When you refre
 
 A **merge** compares two tables using one or more columns called **join keys**. The **join kind** determines which rows Power Query keeps. In the Merge dialog, the **first (top) table** is the left table, and the **second (bottom) table** is the right table.
 
+![30-PowerBI-Six-Power-Query-Join-Kinds.png](images/30-PowerBI-Six-Power-Query-Join-Kinds.png)
+
 ### Example — Orders and Returns
 
 Suppose we select `Order ID` as the join key in both tables. Each ID appears once per table in this example.
