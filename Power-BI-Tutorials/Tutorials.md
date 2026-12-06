@@ -251,12 +251,12 @@ Customer ID,First Name,Last Name,Email,City,Status
 - Properties pane
 - Data pane
 
-- pane - sounds like pain. پِین
+📢 pane - sounds like pain. پِین
 
-- Database usually has four different objects in them, **the tables** are the only objects that hold <span color ="Green">the data</span>, but there could also be **queries**, **forms**, and **reports**.
+- Database usually has four different objects in them, **the tables** are the only objects that hold $\color{purple}{\text{the data}}$, but there could also be **queries**, **forms**, and **reports**.
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{orange}{\text{Data Types}}$$
+# $\color{orange}{\text{Data Types}}$
 **A**   
 
 ![05-PowerBI-PowerQuery-DataTypes.png](images/05-PowerBI-PowerQuery-DataTypes.png)
