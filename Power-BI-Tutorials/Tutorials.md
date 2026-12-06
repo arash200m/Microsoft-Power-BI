@@ -763,7 +763,41 @@ If your query uses a synced folder such as `C:\Users\Arash\OneDrive\Sample Super
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{purple}{\text{Clean, Transform, and load data into the data model}}$$
 **B**
+<!-----------------------------------------------------------------------------------------><hr /> 
+## Transforming data in Power BI
 
+Transforming data means changing its structure, format, or values so it is ready for analysis. In Power BI Desktop, you use **Power Query Editor** to define these changes as a sequence of steps. The original Excel workbook stays unchanged.
+
+### Other common transformations
+
+| Transformation | Example | Purpose |
+| --- | --- | --- |
+| Change a data type | Convert `Sales` from text to a decimal number. | Calculate total or average sales. |
+| Trim text | Change `"Furniture "` to `"Furniture"`. | Group category names consistently. |
+| Filter rows | Keep only rows where `Region` equals `West`. | Limit the query to the region you want to analyse. |
+| Remove columns | Remove a column your report does not use. | Load only the fields you need. |
+
+**Key takeaway**  
+When you refresh the report, Power Query reads the workbook and runs the saved steps again. If you add a new order, its `Order Date` goes through the same conversion automatically.
+<!-----------------------------------------------------------------------------------------><hr /> 
+## Cleaning data in Power BI
+
+**Data cleaning** is a type of data transformation. It fixes problems such as extra spaces, inconsistent labels, and incorrect data types so that reports group and calculate values correctly.
+
+### Common data-cleaning tasks
+
+| Problem | Power Query action | Example |
+| --- | --- | --- |
+| Extra spaces around text | **Transform → Format → Trim** | `" Furniture "` becomes `"Furniture"`. |
+| Hidden control characters | **Transform → Format → Clean** | Remove an unwanted line break copied into a category name. |
+| Inconsistent labels | **Replace Values** | Standardise `Furn.` to `Furniture` after confirming they mean the same thing. |
+| Numbers stored as text | **Change Type** | Convert `Quantity` to **Whole Number** so it can be summed. |
+| Missing values | Inspect rows containing `null` | A missing `Sales` value may mean the amount is unknown. Replacing it with `0` would give it a different meaning. |
+| Duplicate records | Check what one row represents before using **Remove Duplicates** | An `Order ID` can repeat when an order contains several products. Removing duplicates using only `Order ID` could delete valid sales lines. |
+
+**Key takeaway**  
+Power Query records each cleaning action under **Applied Steps**. When you refresh the report, it applies those same steps to new rows from the workbook.
+<!-----------------------------------------------------------------------------------------><hr /> 
 
 
 🕥 01:35:00
