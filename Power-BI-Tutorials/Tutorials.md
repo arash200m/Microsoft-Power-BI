@@ -180,7 +180,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 ```
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{orange}{\text{Update or delete relationships when refreshing data}}$$
-
+How to make sure that the ability to auto-detect relationships is on or off.
 - [x] Update or delete relationships when refreshing data
 
 ![18-PowerBI-OptionsSettings-update-detele-refreshing-01.png](images/18-PowerBI-OptionsSettings-update-detele-refreshing-01.png)
