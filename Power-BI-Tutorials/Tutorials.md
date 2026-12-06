@@ -797,8 +797,47 @@ When you refresh the report, Power Query reads the workbook and runs the saved s
 
 **Key takeaway**  
 Power Query records each cleaning action under **Applied Steps**. When you refresh the report, it applies those same steps to new rows from the workbook.
+<!-----------------------------------------------------------------------------------------><hr /> 
+## Join types in Power BI Power Query Editor
+
+A **merge** compares two tables using one or more columns called **join keys**. The **join kind** determines which rows Power Query keeps. In the Merge dialog, the **first (top) table** is the left table, and the **second (bottom) table** is the right table.
+
+### Example — Orders and Returns
+
+Suppose we select `Order ID` as the join key in both tables. Each ID appears once per table in this example.
+
+| Table | Order IDs |
+| --- | --- |
+| `Orders` (left) | 1001, 1002, 1003 |
+| `Returns` (right) | 1002, 1003, 1004 |
+
+IDs `1002` and `1003` match. ID `1001` appears only in `Orders`, and ID `1004` appears only in `Returns`.
+
+### The six join types
+
+| Join kind | Which rows does it keep? | IDs represented in the result |
+| --- | --- | --- |
+| **Left Outer** | Every order, with return details wherever an ID matches. | 1001, 1002, 1003 |
+| **Right Outer** | Every return, with order details wherever an ID matches. | 1002, 1003, 1004 |
+| **Full Outer** | Every order and every return. Matching rows are paired, and unmatched rows from either table are included. | 1001, 1002, 1003, 1004 |
+| **Inner** | Only orders and returns whose IDs match. | 1002, 1003 |
+| **Left Anti** | Only orders with no matching return. | 1001 |
+| **Right Anti** | Only returns with no matching order. | 1004 |
+
+### How to apply a join
+
+1. In Power BI Desktop, select **Home → Transform data**.
+2. In Power Query Editor, select `Orders`, then **Home → Merge Queries**.
+3. Choose `Returns` as the second table. Select `Order ID` in each table and check that both columns have the same data type.
+4. Choose a **Join kind** and click **OK**.
+5. To display fields from `Returns`, click the **expand** icon in the new column header and choose the fields you need.
+
+**Key takeaway**
+
+Use **Left Outer** to answer “Which orders were returned?” while keeping every order visible. After you expand the return details, order `1001` shows `null` for those fields. Use **Left Anti** to answer “Which orders have no matching return?” and see only order `1001`.   
 
 ![27-PowerBI-ـJoin-Types.png](images/27-PowerBI-ـJoin-Types.png)
+
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## Data Preview in Power Query Editor
 
