@@ -733,11 +733,11 @@ After you move the workbook, the report can still display the data from the last
 6. Click **OK**, then **Close**. If Power BI prompts you to **Apply changes**, select it.
 7. Go to **Home → Refresh**. After the refresh succeeds, save `Sample Superstore.pbix`.
 
-![Options Settings](images/25-PowerBI-Options-Settings.png)
-<img src="images/25-PowerBI-Options-Settings.png" alt="Power BI Data source settings dialog" width="400" height="300">  
 
-<img src="images/26-PowerBI-Data-Source-Settings.png" alt="Power BI Data source settings dialog" width="400" height="300">  
-![Data Source Settings](images/26-PowerBI-Data-Source-Settings.png)   
+<img src="images/25-PowerBI-Options-Settings.png" alt="Power BI Data source settings dialog" width="400" height="400">  
+
+<img src="images/26-PowerBI-Data-Source-Settings.png" alt="Power BI Data source settings dialog" width="400" height="400">  
+ 
 
 **Key takeaway:** Update the existing data source once, and every query that uses it will read from the workbook’s new location.
 
