@@ -38,7 +38,7 @@ comment
 - [Bins and List Grouping in Power BI](#colororangetextBins-and-List-Grouping-in-Power-BI)
   - [Grouping and Binning in Power BI](#Grouping-and-Binning-in-Power-BI)
   - [List Grouping in Power BI](#List-Grouping-in-Power-BI)
-- [Fix a Power BI refresh error after moving an Excel workbook](#colororangetextFix-a-Power-BI-refresh-error-after-moving-an-Excel-workbook)
+- [Fix a Power BI refresh error after moving an Excel workbook](#colorpurpletextFix-a-Power-BI-refresh-error-after-moving-an-Excel-workbook)
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
