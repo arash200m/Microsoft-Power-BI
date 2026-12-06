@@ -255,6 +255,12 @@ Customer ID,First Name,Last Name,Email,City,Status
 
 - Database usually has four different objects in them, **the tables** are the only objects that hold $\color{purple}{\text{the data}}$, but there could also be **queries**, **forms**, and **reports**.
 
+#### Import Access file
+
+![Import Access data source](#24-PowerBI-Import-Access.png)
+
+We don't wanna bring in the queries, I don't wanna bring in the temporary tables. Just Tables.
+
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $\color{orange}{\text{Data Types}}$
 **A**   
