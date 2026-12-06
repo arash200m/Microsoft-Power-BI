@@ -797,6 +797,8 @@ When you refresh the report, Power Query reads the workbook and runs the saved s
 
 **Key takeaway**  
 Power Query records each cleaning action under **Applied Steps**. When you refresh the report, it applies those same steps to new rows from the workbook.
+
+![27-PowerBI-ـJoin-Types.png](images/27-PowerBI-ـJoin-Types.png)
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## Data Preview in Power Query Editor
 
@@ -827,6 +829,9 @@ By default, Power Query calculates column profiles using the **top 1,000 rows**.
 
 **Key takeaway**  
 Use **Column quality** to find errors and missing values, **Column distribution** to compare frequencies across columns, and **Column profile** to investigate one column in detail.
+
+![28-PowerBI-Power-Query-Editor-data-preview.png](images/28-PowerBI-Power-Query-Editor-data-preview.png)
+
 <!-----------------------------------------------------------------------------------------><hr /> 
 
 
