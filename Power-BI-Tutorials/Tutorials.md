@@ -15,16 +15,16 @@ comment
 
 - [Prerequisites](#colororangetextPrerequisites) 
 - [References](#colororangetextReferences)
-- [Module 1 - Fundemental](#colorpurpletextModule-1---Fundemental)
-  - [Lesson 2 - Power BI Apps and Services](#colorpurpletextLesson-2---Power-BI-Apps-and-Services)
-  - [CSV file](#colorpurpletextCSV-file)
-  - [Update or delete relationships when refreshing data](#colorpurpletextUpdate-or-delete-relationships-when-refreshing-data)
-  - [Bring data table from website](#colorpurpletextBring-data-table-from-website)
-  - [Splash Screen](#colorpurpletextSplash-Screen)
+- [Module 1 - Fundemental](#colororangetextModule-1---Fundemental)
+  - [Lesson 2 - Power BI Apps and Services](#colororangetextLesson-2---Power-BI-Apps-and-Services)
+  - [CSV file](#colororangetextCSV-file)
+  - [Update or delete relationships when refreshing data](#colororangetextUpdate-or-delete-relationships-when-refreshing-data)
+  - [Bring data table from website](#colororangetextBring-data-table-from-website)
+  - [Splash Screen](#colororangetextSplash-Screen)
   - [Power BI Desktop Visualizations pane](#colororangetextPower-BI-Desktop-Visualizations-pane)
   - [Views](#Views)
   - [Data Types](#colororangetextData-Types)
-  - [🏷️Power BI Data Categories](#colorpurpletextPower-BI-Data-Categories)
+  - [🏷️Power BI Data Categories](#colororangetextPower-BI-Data-Categories)
 - [Power Query](#colororangetextPower-Query)
   - [](url)
   - [What Is Power Query M?](#colororangetextWhat-Is-Power-Query-M)   
@@ -113,7 +113,7 @@ comment
 
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Lesson 2 - Power BI Apps and Services}}$$
+# $$\color{orange}{\text{Lesson 2 - Power BI Apps and Services}}$$
 **B**   
 
 **Power BI** is Microsoft’s platform for analysing data and sharing interactive reports.
@@ -154,7 +154,7 @@ comment
 💡**Terminology**: We can use +80 types of **data sources**, including CSV files, Excel workbooks, websites, and databases. When we import data from one of these sources into Power BI Desktop, it becomes part of a **semantic model** (formerly called a **dataset**).
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{CSV file}}$$
+# $$\color{orange}{\text{CSV file}}$$
 
 💡A **CSV (Comma-Separated Values)** file is a plain text file that stores tabular data, where each line is a row and commas separate individual column values. It typically uses the .csv extension and often starts with a header row listing column names.
 
@@ -179,7 +179,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 105,Ava,Haddad,ava.haddad@example.com,Adelaide,Pending
 ```
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Update or delete relationships when refreshing data}}$$
+# $$\color{orange}{\text{Update or delete relationships when refreshing data}}$$
 
 - [x] Update or delete relationships when refreshing data
 
@@ -188,7 +188,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 ![19-PowerBI-OptionsSettings-update-detele-refreshing-02.png](images/19-PowerBI-OptionsSettings-update-detele-refreshing-02.png)
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Bring data table from website}}$$
+# $$\color{orange}{\text{Bring data table from website}}$$
 **B**  
 
 [List of U.S. states and territories by income](https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_income)   
@@ -197,7 +197,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 [Row-level security (RLS) with Power BI - Power BI | Microsoft Docs](https://docs.microsoft.com/en-us/power-bi/admin/service-admin-rls#validate-the-roles-within-power-bi-desktop)   
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Splash Screen}}$$
+# $$\color{orange}{\text{Splash Screen}}$$
 **B**
 
 💡 **Splash Screen** the Splash Screen is the window that appears when you launch the application. It provides quick access to common tasks and resources.
@@ -309,7 +309,7 @@ It tells Power Query which regional rules to use when interpreting values.
 - `"26/09/2026"` + English (Australia) → 26 September 2026
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Power BI Data Categories}}$$
+# $$\color{orange}{\text{Power BI Data Categories}}$$
 **B**
 google : imf world economic outlook database
 
