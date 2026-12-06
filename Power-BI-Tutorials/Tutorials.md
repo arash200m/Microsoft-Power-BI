@@ -234,7 +234,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 ## Views
 
 - Report View
-- Data View
+- Table (Data) View
 - Model View
 - 
 ![03-PowerBI-LeftPane.png](images/03-PowerBI-LeftPane.png)
