@@ -253,7 +253,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 
 📢 pane - sounds like pain. پِین
 
-- Database usually has four different objects in them, **the tables** are the only objects that hold $\color{purple}{\text{the data}}$, but there could also be **queries**, **forms**, and **reports**.
+- Database usually has four different objects in them, **the tables** are the only objects that hold **$\color{purple}{\text{the data}}$**, but there could also be **queries**, **forms**, and **reports**.
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $\color{orange}{\text{Data Types}}$
