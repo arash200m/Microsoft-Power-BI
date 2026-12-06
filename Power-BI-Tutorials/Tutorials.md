@@ -251,6 +251,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 - Properties pane
 - Data pane
 
+# pane - sounds like pain. پِین
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{orange}{\text{Data Types}}$$
 **A**   
