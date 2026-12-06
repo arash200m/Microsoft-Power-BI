@@ -734,7 +734,7 @@ After you move the workbook, the report can still display the data from the last
 7. Go to **Home → Refresh**. After the refresh succeeds, save `Sample Superstore.pbix`.
 
 
-<img src="images/25-PowerBI-Options-Settings.png" alt="Power BI Data source settings dialog" width="400" height="400">  
+<img src="images/25-PowerBI-Options-Settings.png" alt="Power BI Data source settings dialog" width="300" height="400">  
 
 <img src="images/26-PowerBI-Data-Source-Settings.png" alt="Power BI Data source settings dialog" width="400" height="400">  
  
