@@ -869,7 +869,9 @@ By default, Power Query calculates column profiles using the **top 1,000 rows**.
 **Key takeaway**  
 Use **Column quality** to find errors and missing values, **Column distribution** to compare frequencies across columns, and **Column profile** to investigate one column in detail.
 
-![28-PowerBI-Power-Query-Editor-data-preview.png](images/28-PowerBI-Power-Query-Editor-data-preview.png)
+![28-PowerBI-Power-Query-Editor-data-preview.png](images/28-PowerBI-Power-Query-Editor-data-preview.png)     
+
+![29-PowerBI-Power-Query-Editor-data-preview.png](images/29-PowerBI-Power-Query-Editor-data-preview.png)
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 
