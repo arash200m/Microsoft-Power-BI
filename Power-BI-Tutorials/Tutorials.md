@@ -40,7 +40,7 @@ comment
   - [List Grouping in Power BI](#List-Grouping-in-Power-BI)
 - [Fix a Power BI refresh error after moving an Excel workbook](#colorpurpletextFix-a-Power-BI-refresh-error-after-moving-an-Excel-workbook)
 - [Refreshing Power BI data from a local or cloud Excel workbook](#colorpurpletextRefreshing-Power-BI-data-from-a-local-or-cloud-Excel-workbook)
-- [...........](#colororangetext........... )
+- [Clean, Transform, and load data into the data model](#colorpurpletextClean-Transform-and-load-data-into-the-data-model)
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
@@ -761,8 +761,9 @@ If your query uses a synced folder such as `C:\Users\Arash\OneDrive\Sample Super
 
 🕥 01:35:00
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Fix}}$$
+# $$\color{purple}{\text{Clean, Transform, and load data into the data model}}$$
 **B**
+
 
 
 🕥 01:35:00
