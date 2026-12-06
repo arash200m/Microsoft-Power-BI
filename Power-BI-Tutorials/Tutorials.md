@@ -240,11 +240,16 @@ Customer ID,First Name,Last Name,Email,City,Status
 ![03-PowerBI-LeftPane.png](images/03-PowerBI-LeftPane.png)
 
 #### Report view comes with these three panes.
-
 - Filters pane
 - Visualizations pane
 - Data pane
 
+#### Table View comes with these three panes.
+- Data pane
+
+#### Model View comes with these three panes.
+- Properties pane
+- Data pane
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{orange}{\text{Data Types}}$$
