@@ -798,9 +798,39 @@ When you refresh the report, Power Query reads the workbook and runs the saved s
 **Key takeaway**  
 Power Query records each cleaning action under **Applied Steps**. When you refresh the report, it applies those same steps to new rows from the workbook.
 <!-----------------------------------------------------------------------------------------><hr /> 
+## Data Preview in Power Query Editor
+
+In Power BI Desktop, select **Home → Transform data** to open Power Query Editor. Then open the **View** tab and find the **Data Preview** group.
+
+The preview shows your data at the currently selected **Applied Step**. For example, select the step before **Trimmed Text** to inspect the original spaces, then select **Trimmed Text** to see the result.
+
+| Option | What it shows | Example using `Sample Superstore.xlsx` |
+| --- | --- | --- |
+| **Monospaced** | Displays text in a font where every character has the same width. This makes it easier to compare characters by position. | Compare two `Order ID` values and see where their formats differ. |
+| **Show whitespace** | Makes whitespace characters, such as spaces and line breaks, visible in the preview. | Spot a trailing space after `Furniture` in the `Category` column before applying **Trim**. |
+| **Column quality** | Shows the percentage of values in each column that are **Valid**, **Error**, or **Empty**. | After converting `Sales` to a decimal number, check whether any values produced conversion errors. |
+| **Column distribution** | Shows a small frequency chart beneath each column header, along with the **distinct** and **unique** value counts. | Check how often each `Region` appears and spot an unexpected label that occurs only once. |
+| **Column profile** | Opens a detailed panel below the preview for the selected column. It shows column statistics and the distribution of its values. | Select `Sales` to inspect its minimum and maximum, then select `Category` to see how frequently each category occurs. |
+
+### What is the difference between distinct and unique?
+
+Suppose `Region` contains five values: `West`, `West`, `East`, `East`, `South`.
+
+| Term | Meaning | Result |
+| --- | --- | --- |
+| **Distinct** | The number of different values. Each value is counted once, however often it appears. | **3** — `West`, `East`, and `South`. |
+| **Unique** | The number of values that appear exactly once. | **1** — only `South`. |
+
+### How many rows does Power Query check?
+
+By default, Power Query calculates column profiles using the **top 1,000 rows**. To check all rows, click **Column profiling based on top 1000 rows** in the bottom status bar and select **Column profiling based on entire data set**. This matters because an error in row 1,001 could otherwise go undetected.
+
+**Key takeaway**  
+Use **Column quality** to find errors and missing values, **Column distribution** to compare frequencies across columns, and **Column profile** to investigate one column in detail.
+<!-----------------------------------------------------------------------------------------><hr /> 
 
 
-🕥 01:35:00
+🕥 02:00:00
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{purple}{\text{Fix}}$$
 **B**
