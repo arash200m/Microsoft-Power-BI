@@ -39,7 +39,7 @@ comment
   - [Grouping and Binning in Power BI](#Grouping-and-Binning-in-Power-BI)
   - [List Grouping in Power BI](#List-Grouping-in-Power-BI)
 - [Fix a Power BI refresh error after moving an Excel workbook](#colorpurpletextFix-a-Power-BI-refresh-error-after-moving-an-Excel-workbook)
-- [...........](#colororangetext........... )
+- [Refreshing Power BI data from a local or cloud Excel workbook](#colorpurpletextRefreshing-Power-BI-data-from-a-local-or-cloud-Excel-workbook)
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
@@ -743,13 +743,26 @@ After you move the workbook, the report can still display the data from the last
 
 🕥 01:14:00
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Fix a Power BI refresh error after moving an Excel workbook}}$$
+# $$\color{purple}{\text{Refreshing Power BI data from a local or cloud Excel workbook}}$$
 **B**
 
+| How Power BI connects to `Sample Superstore.xlsx` | What happens when you refresh in Desktop? | How do you update the published report? |
+| --- | --- | --- |
+| Local file path, such as `D:\Data\Sample Superstore.xlsx` | Desktop reads the latest saved data from the workbook. | Configure an on-premises data gateway that can access the file, then refresh the semantic model in the service. Without a gateway, refresh in Desktop, save the `.pbix` file, and republish it. |
+| Cloud connection to OneDrive for work or school or SharePoint Online | Desktop reads the latest saved data from the online workbook. | Sign in to the cloud data source in the service, then select **Refresh now** or configure **Scheduled refresh**. This cloud source normally requires no gateway. |
 
+### Example
 
+Suppose you add a new order to `Sample Superstore.xlsx` and save it. If your published semantic model already has access to the workbook, select **Refresh now** in the Power BI service. The published report can then show the new order without you opening Desktop or republishing the report.
 
+### OneDrive detail
 
+If your query uses a synced folder such as `C:\Users\Arash\OneDrive\Sample Superstore.xlsx`, Power BI treats it as a local file connection. To use cloud refresh, connect to the workbook through its online OneDrive or SharePoint location.
+
+🕥 01:35:00
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{purple}{\text{Fix a Power BI refresh error after moving an Excel workbook}}$$
+**B**
 
 
 
