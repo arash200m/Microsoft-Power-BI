@@ -38,7 +38,7 @@ comment
 - [Bins and List Grouping in Power BI](#colororangetextBins-and-List-Grouping-in-Power-BI)
   - [Grouping and Binning in Power BI](#Grouping-and-Binning-in-Power-BI)
   - [List Grouping in Power BI](#List-Grouping-in-Power-BI)
-- [...........](#colororangetext........... )
+- [Fix a Power BI refresh error after moving an Excel workbook](#colororangetextFix-a-Power-BI-refresh-error-after-moving-an-Excel-workbook)
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
@@ -712,18 +712,32 @@ The original `Customer` column remains available, so you can still analyse indiv
 |---|---|---|
 | **List** | You manually choose the members of each group. | Selected customers → `The Best Prepping Stores` |
 | **Bin** | Power BI assigns numeric or date/time values to equal-width intervals. | Ages → 10-year intervals |
-
-
-<!-----------------------------------------------------------------------------------------><hr /> 
-🕚 01:29:00 
-# $$\color{orange}{\text{A.Conditional Formating}}$$
-**A**
-
-
-
-<!-----------------------------------------------------------------------------------------><hr /> 
 🕥 56:30
-# $$\color{purple}{\text{B.First Title}}$$
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{purple}{\text{Fix a Power BI refresh error after moving an Excel workbook}}$$
+**B**
+
+### Why does the refresh fail?
+
+When you import tables from `Sample Superstore.xlsx`, Power BI stores the imported data in `Sample Superstore.pbix`. It also records the workbook’s file path so it can read the source again during a refresh.
+
+After you move the workbook, the report can still display the data from the last successful refresh. The next refresh fails because Power BI looks for `Sample Superstore.xlsx` in its original folder.
+
+### How to update the file path
+
+1. Open `Sample Superstore.pbix` in **Power BI Desktop**.
+2. Go to **File → Options and settings → Data source settings**.
+3. Select **Data sources in current file**.
+4. Select the entry showing the old path to `Sample Superstore.xlsx`.
+5. Click **Change Source…**, then **Browse…**, and select the workbook in its new folder.
+6. Click **OK**, then **Close**. If Power BI prompts you to **Apply changes**, select it.
+7. Go to **Home → Refresh**. After the refresh succeeds, save `Sample Superstore.pbix`.
+
+**Key takeaway:** Update the existing data source once, and every query that uses it will read from the workbook’s new location.
+
+🕥 01:14:00
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{purple}{\text{Fix a Power BI refresh error after moving an Excel workbook}}$$
 **B**
 
 
@@ -745,10 +759,22 @@ The original `Customer` column remains available, so you can still analyse indiv
 
 
 
-
-
 <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> 
 <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> 
+
+<hr />
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+🕚 01:29:00 
+# $$\color{orange}{\text{A.Conditional Formating}}$$
+**A**
+
+
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+🕥 56:30
+# $$\color{purple}{\text{B.First Title}}$$
+**B**
 
 <hr />
 💡
