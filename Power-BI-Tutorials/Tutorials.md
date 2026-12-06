@@ -243,7 +243,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 
 - Filters pane
 - Visualizations pane
-- Fields pane
+- Data pane
 
 
 <!-----------------------------------------------------------------------------------------><hr /> 
