@@ -761,11 +761,14 @@ If your query uses a synced folder such as `C:\Users\Arash\OneDrive\Sample Super
 
 🕥 01:35:00
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Fix a Power BI refresh error after moving an Excel workbook}}$$
+# $$\color{purple}{\text{Fix}}$$
 **B**
 
 
-
+🕥 01:35:00
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{purple}{\text{Fix}}$$
+**B**
 
 
 
