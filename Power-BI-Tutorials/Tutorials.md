@@ -257,7 +257,7 @@ Customer ID,First Name,Last Name,Email,City,Status
 
 #### Import Access file
 
-![Import Access data source](#24-PowerBI-Import-Access.png)
+![Import Access data source](images/24-PowerBI-Import-Access.png)
 
 We don't wanna bring in the queries, I don't wanna bring in the temporary tables. Just Tables.
 
