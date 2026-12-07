@@ -935,12 +935,104 @@ A golden rule is that you should not have fact and descriptive fields in the sam
 
 The index gives each product row a numeric key. If you also need `ProductKey` in your sales fact table, merge sales with `DimProduct` on `Product ID`, then expand `ProductKey`. This gives every sale the key assigned to its product.
 
-🕥 02:00:00
+🕥 02:17:00
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{purple}{\text{Fix}}$$
 **B**
 
+We're going to create a hierarchy based on the region field in the orders table. A hierarchy is a container of sorts, a way of grouping related fields together.
+When you're creating a hierarchy, you want to start with the broadest category in terms of column and end with the narrowest category. So, in order to do this, we're going to rightclick on region in the fields pane under the orders table and we're going to select create hierarchy. If you notice now, right underneath the region field, there is a collapsed region hierarchy. And I'm going to click the expand arrow. And you'll see that it only contains the field that we base the hierarchy on. In this case, region. So now we want to add the next broadest category after region would be state.
 
+## Module 4: Relationships/Cardinality
+
+### One-to-One `1:1`
+
+- One manager has one Region
+
+### One-to-Many `1:*`
+
+- The most common
+- One customer has many orders
+
+### Many-to-One `*:1`
+
+- Same as above
+
+### Many-to-Many `*:*`
+
+- Many students are in many classes (not applicable to our data)
+
+## Relationships and Cardinality in Power BI
+
+A **relationship** connects two tables through matching values in a column from each table. For example, connecting `Customers[Customer ID]` to `Orders[Customer ID]` lets you use a customer’s name from one table to analyse their sales in the other.
+
+**Cardinality** describes whether a value in each relationship column must be unique or can repeat. In Power BI’s Model view, the symbols at the ends of a relationship line tell you how to read it:
+
+- `1` means each key value can appear **at most once** in that column.
+- `*` means a key value **can appear multiple times** in that column.
+
+### Example — Customers and Orders
+
+**Customers** is a dimension table with one row per customer.
+
+| Customer ID | Customer Name |
+| --- | --- |
+| C01 | Arash |
+| C02 | Sara |
+
+**Orders** is a fact table with one row per order in this example.
+
+| Order ID | Customer ID | Sales |
+| --- | --- | ---: |
+| 1001 | C01 | $120 |
+| 1002 | C01 | $80 |
+| 1003 | C02 | $150 |
+
+The relationship uses `Customer ID`. The value `C01` appears once in `Customers` and twice in `Orders`. Although `Order ID` is unique, cardinality depends on the column used for the relationship.
+
+### The four types of cardinality
+
+| Cardinality | Meaning | Example |
+| --- | --- | --- |
+| **One-to-One** `1:1` | The key is unique in both tables. | `Employees` and `Employee Profiles` each contain at most one row per `Employee ID`. |
+| **One-to-Many** `1:*` | The key is unique in the first table and can repeat in the second. | One customer can place several orders. |
+| **Many-to-One** `*:1` | The key can repeat in the first table and is unique in the second. | Several orders can belong to one customer. This is the same Customers–Orders relationship read from the Orders side. |
+| **Many-to-Many** `*:*` | The key can repeat in both tables. | If `Sales` and `Budgets` both contain several rows per `Region`, connecting them directly on `Region` gives a many-to-many relationship. A `Regions` dimension with one row per region lets you create two one-to-many relationships instead. |
+
+### How a relationship affects a report
+
+Suppose you add `Customers[Customer Name]` to a slicer and `Orders[Sales]` to a card that sums sales.
+
+1. You select **Arash** in the slicer. This filters `Customers` to customer `C01`.
+2. With filtering enabled from `Customers` to `Orders`, Power BI uses the relationship to find the two orders for `C01`.
+3. The card displays **$200** because those orders have sales of `$120` and `$80`.
+
+**Key takeaway**
+
+The `1` and `*` symbols tell you where a key can repeat. The arrow on the relationship line tells you which way a filter can travel. In this example, one customer selection filters many order rows.
+<!-----------------------------------------------------------------------------------------><hr /> 
+## Relationship settings in Power BI Desktop
+
+All three options are enabled in your screenshot. They control how Power BI creates and maintains relationships between tables in your model.
+
+| Setting | When it runs | What it does |
+| --- | --- | --- |
+| **Import relationships from data sources on first load** | When you first load the tables | Copies relationships that the data source already defines. For example, if a database defines `Orders[Customer ID]` as a foreign key referencing `Customers[Customer ID]`, Power BI can import that relationship. |
+| **Update or delete relationships when refreshing data** | When you refresh the model | Checks whether a relationship in the source has changed or been removed. For example, if the database administrator removes the Customers–Orders relationship, Power BI can remove the corresponding relationship from your model on refresh. |
+| **Autodetect new relationships after data is loaded** | After Power BI loads the tables | Examines the loaded columns and tries to identify relationships. For example, if `Customer ID` is unique in `Customers` and repeats in `Orders`, Power BI may create a one-to-many (`1:*`) relationship. |
+
+### Example using Sample Superstore.xlsx
+
+Suppose you create a `Customers` query with one row per customer and an `Orders` query with several orders per customer. If the Excel source has no predefined relationship, the **first** option has nothing to import. The **third** option can still detect a relationship from the `Customer ID` columns.
+
+Adding a new order for an existing customer changes the **data**. The existing relationship already connects that order to its customer. The **second** option matters when the source changes the **relationship definition** itself.
+
+Microsoft documents these options under File → Options and settings → Options → Data Load → Relationships.
+
+🕥 02:00:00
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{purple}{\text{Fix}}$$
+**B**
 
 
 
