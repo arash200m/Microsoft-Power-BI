@@ -838,7 +838,14 @@ IDs `1002` and `1003` match. ID `1001` appears only in `Orders`, and ID `1004` a
 
 Use **Left Outer** to answer “Which orders were returned?” while keeping every order visible. After you expand the return details, order `1001` shows `null` for those fields. Use **Left Anti** to answer “Which orders have no matching return?” and see only order `1001`.   
 
-![27-PowerBI-ـJoin-Types.png](images/27-PowerBI-ـJoin-Types.png)
+| Join kind | Description |
+| --- | --- |
+| Left Outer | All from first table, matching from second |
+| Right Outer | All from second table, matching from first |
+| Full Outer | All rows from both tables |
+| Inner | Only matching rows |
+| Left Anti | Rows only in first table |
+| Right Anti | Rows only in second table |
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## Data Preview in Power Query Editor
