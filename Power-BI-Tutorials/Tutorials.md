@@ -1030,11 +1030,22 @@ Suppose you create a `Customers` query with one row per customer and an `Orders`
 Adding a new order for an existing customer changes the **data**. The existing relationship already connects that order to its customer. The **second** option matters when the source changes the **relationship definition** itself.
 
 Microsoft documents these options under File → Options and settings → Options → Data Load → Relationships.
+<!-----------------------------------------------------------------------------------------><hr /> 
+A featured table is an easy way to share specific table information with other users either through workspaces in the online spaces or you can actually get stuff into Excel this way via data types in Excel. Let's go ahead and save our file again and switch back over to data view.
+
+![31-PowerBI-ModelView-featured-Table.png](images/31-PowerBI-ModelView-featured-Table.png)
 
 🕥 02:00:00
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{purple}{\text{Fix}}$$
 **B**
+
+
+🕥 02:00:00
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{purple}{\text{Fix}}$$
+**B**
+
 
 
 
