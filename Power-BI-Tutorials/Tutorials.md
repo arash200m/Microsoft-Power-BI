@@ -1050,7 +1050,6 @@ To test your roles, also on the modeling tab, right next to manage rolls button 
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{orange}{\text{DAX}}$$
-**A**
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{orange}{\text{Introduction to DAX}}$$
@@ -1064,7 +1063,7 @@ To test your roles, also on the modeling tab, right next to manage rolls button 
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{orange}{\text{Create model calculations using DAX}}$$
-**A**
+**B**
 🕥 02:38:00
 
 
