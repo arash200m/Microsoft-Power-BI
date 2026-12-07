@@ -45,6 +45,8 @@ comment
   - [Cleaning data in Power BI](#Cleaning-data-in-Power-BI)
   - [Join types in Power BI Power Query Editor](#Join-types-in-Power-BI-Power-Query-Editor)
   - [Data Preview in Power Query Editor](#Data-Preview-in-Power-Query-Editor)
+  - [Breaking Down Tables](#Breaking-Down-Tables)
+  - [Add a numeric index column to a dimension table](#Add-a-numeric-index-column-to-a-dimension-table)
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
