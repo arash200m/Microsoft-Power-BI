@@ -1013,6 +1013,8 @@ The `1` and `*` symbols tell you where a key can repeat. The arrow on the relati
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## Relationship settings in Power BI Desktop
 
+![19-PowerBI-OptionsSettings-update-detele-refreshing-02.png](images/19-PowerBI-OptionsSettings-update-detele-refreshing-02.png)
+
 All three options are enabled in your screenshot. They control how Power BI creates and maintains relationships between tables in your model.
 
 | Setting | When it runs | What it does |
