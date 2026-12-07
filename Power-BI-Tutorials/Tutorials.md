@@ -1044,6 +1044,17 @@ In the Power BI Service, members of a workspace have access to datasets in the w
 
 In Desktop, you set up the security roles and in the Service, you assign users to those roles.
 
+![32-PowerBI-ReportView-Manage-roles.png](images/32-PowerBI-ReportView-Manage-roles.png)
+
+Our final lesson in this module is role level security. RLS in PowerBI can be used to restrict data access for given users. Filters restrict data access at the role level and you can define filters within roles. In the online service, members of a workspace have access to data sets in the workspace.
+
+RLS doesn't restrict this type of data access. In the desktop, you set up the security roles and in the service, you would assign users to those roles. As you'll see in this next lesson, we're going to set up a role that allows users that are assigned to that role to view order information just for the east region. To do that, we're going to be using the modeling tab on the ribbon. And in the security group, go ahead and click on manage rolls. To create our role, we'll start by clicking the create button. And we're going to name the RO East in the center of the manage rolls box.
+
+You're going to click on the orders table to let it know that you're using a field from the orders table. Over to the right, you're going to put in a simple DAX expression. DAX is data analysis expression. It's a formula language and you'll learn more about it in the next module. In the meantime, you're going to click in that table filter DAX expression box on the right and you're going to type an open square bracket as field names need to be enclosed in square brackets. You're going to type region and a closing square bracket. Then you're going to type the equal sign and then double quotes because it's a text space field, you're going to type east and close the double quotes.
+
+So, we're saying for this role that we're calling east, only allow users that we assign to it to see the eastern region information from the orders table. In the lower right hand corner, you're going to go ahead and click save. Go ahead and set up another roll for the west region in the orders table. PowerBI is really good about letting you know when you have errors in expressions, but when you want to check before it notifies you, in the upper right corner of the manage rolls box, I can click on the check mark which says verify DAX expression. If it found anything wrong with my expression, it would let me know at this time. going to go ahead and save.
+
+To test your roles, also on the modeling tab, right next to manage rolls button is view as. When you click on view as, you'll see your east and your west, you'll also have other user. Go ahead and check the box in front of east and click okay. You'll notice the yellow band at the top of your screen that says now viewing as east. Go back to data view. And when you click on the orders table, you'll see that it's only showing the east region. We're going to click on stop viewing in the yellow band. And now we're seeing the full data set.
 
 🕥 02:00:00
 <!-----------------------------------------------------------------------------------------><hr /> 
