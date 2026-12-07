@@ -885,8 +885,53 @@ Use **Column quality** to find errors and missing values, **Column distribution*
 
 ![29-PowerBI-Power-Query-Editor-data-preview.png](images/29-PowerBI-Power-Query-Editor-data-preview.png)
 
+🕥 02:00:00
 <!-----------------------------------------------------------------------------------------><hr /> 
+## Breaking Down Tables
 
+Another optimizing performance tip is breaking down your tables when applicable. One large table is not the answer for an effective data model.
+
+You break a large table down into two or multiple tables. 
+
+## Module 4: Fact vs. Dimension
+
+### Fact Tables
+
+- Keeps numeric data that might be aggregated in the reporting visualizations.
+  - E.g., Sales, Profits
+
+### Dimension Tables
+
+- Keeps descriptive information that can slice and dice the data in the fact table.
+- Require a key field.
+  - E.g., Customer Info, Product Info
+
+## Module 4: Golden Rule
+
+A golden rule is that you should not have fact and descriptive fields in the same table. By breaking down your tables more efficiently, you will optimize the performance of your data set.
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+## Add a numeric index column to a dimension table
+
+1. In **Power BI Desktop**, select **Home → Transform data** to open Power Query Editor.
+2. In the **Queries** pane, select your dimension table, such as `DimProduct`.
+3. If you want one row per product, make sure each `Product ID` appears only once before adding the index.
+4. On the ribbon, select **Add Column → Index Column ▼ → From 1**.
+5. Power Query adds a whole-number column named `Index` and assigns `1`, `2`, `3`, and so on, following the current row order.
+6. Double-click the `Index` column header and rename it `ProductKey`.
+7. Select **Home → Close & Apply** to load the updated table.
+
+### Example result
+
+| ProductKey | Product ID | Product Name |
+| ---: | --- | --- |
+| 1 | P-101 | Desk |
+| 2 | P-102 | Chair |
+| 3 | P-103 | Lamp |
+
+**Key takeaway**
+
+The index gives each product row a numeric key. If you also need `ProductKey` in your sales fact table, merge sales with `DimProduct` on `Product ID`, then expand `ProductKey`. This gives every sale the key assigned to its product.
 
 🕥 02:00:00
 <!-----------------------------------------------------------------------------------------><hr /> 
