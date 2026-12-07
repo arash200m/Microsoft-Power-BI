@@ -509,17 +509,6 @@ A few data processing functions a pivot table can perform include identifying su
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 
-# $$\color{orange}{\text{Introduction to DAX}}$$
-**A**
-
-![08-PowerBI-SUMX-02.png](images/08-PowerBI-SUMX-02.png)   
-
-![09-PowerBI-Weekday-01.png](images/09-PowerBI-Weekday-01.png)   
-
-![10-PowerBI-IF-Statement-01.png](images/10-PowerBI-IF-Statement-01.png)   
-
-<!-----------------------------------------------------------------------------------------><hr /> 
-
 # $$\color{orange}{\text{Hierachy in Visualization}}$$
 **A** 50:00   
 
@@ -1056,6 +1045,28 @@ So, we're saying for this role that we're calling east, only allow users that we
 
 To test your roles, also on the modeling tab, right next to manage rolls button is view as. When you click on view as, you'll see your east and your west, you'll also have other user. Go ahead and check the box in front of east and click okay. You'll notice the yellow band at the top of your screen that says now viewing as east. Go back to data view. And when you click on the orders table, you'll see that it's only showing the east region. We're going to click on stop viewing in the yellow band. And now we're seeing the full data set.
 🕥 02:31:00
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{orange}{\text{DAX}}$$
+**A**
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{orange}{\text{Introduction to DAX}}$$
+**A**
+
+![08-PowerBI-SUMX-02.png](images/08-PowerBI-SUMX-02.png)   
+
+![09-PowerBI-Weekday-01.png](images/09-PowerBI-Weekday-01.png)   
+
+![10-PowerBI-IF-Statement-01.png](images/10-PowerBI-IF-Statement-01.png)   
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{orange}{\text{Create model calculations using DAX}}$$
+**A**
+🕥 02:38:00
+
+
+
 
 
 
