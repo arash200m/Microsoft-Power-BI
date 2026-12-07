@@ -1055,6 +1055,9 @@ You're going to click on the orders table to let it know that you're using a fie
 So, we're saying for this role that we're calling east, only allow users that we assign to it to see the eastern region information from the orders table. In the lower right hand corner, you're going to go ahead and click save. Go ahead and set up another roll for the west region in the orders table. PowerBI is really good about letting you know when you have errors in expressions, but when you want to check before it notifies you, in the upper right corner of the manage rolls box, I can click on the check mark which says verify DAX expression. If it found anything wrong with my expression, it would let me know at this time. going to go ahead and save.
 
 To test your roles, also on the modeling tab, right next to manage rolls button is view as. When you click on view as, you'll see your east and your west, you'll also have other user. Go ahead and check the box in front of east and click okay. You'll notice the yellow band at the top of your screen that says now viewing as east. Go back to data view. And when you click on the orders table, you'll see that it's only showing the east region. We're going to click on stop viewing in the yellow band. And now we're seeing the full data set.
+🕥 02:31:00
+
+
 
 🕥 02:00:00
 <!-----------------------------------------------------------------------------------------><hr /> 
