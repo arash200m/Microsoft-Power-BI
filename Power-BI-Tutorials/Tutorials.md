@@ -53,6 +53,7 @@ comment
   - [B. Create Calculated Tables](#B-Create-Calculated-Tables)
   - [B. Create Calculated Columns](#B-Create-Calculated-Columns)
   - [B. The RANKX function](#B-The-RANKX-function)
+  - [B. ALL(Orders) in DAX](#B-ALLOrdersOrder-ID-in-DAX)
   - [B. Create Quick Measures](#B-Create-Quick-Measures)
   - [B. Create Measures](#B-Create-Measures)
   - [B. Working with Time Intelligence Functions and Key Performance Indicators](#B-Working-with-Time-Intelligence-Functions-and-Key-Performance-Indicators)
@@ -1415,6 +1416,64 @@ Order Rank by Total Sales =
 
 **Key takeaway**  
 `table` chooses the competitors, `expression` calculates each competitor’s score, and `value` selects the score whose rank you want.
+<!-----------------------------------------------------------------------------------------><hr /> 
+## B. ALL(Orders[Order ID]) in DAX
+
+`Orders[Order ID]` refers to the **Order ID column** in the `Orders` table. When you use it in a calculated column, DAX reads the ID from the current row. This is called **row context**.
+
+`ALL(Orders[Order ID])` returns a **one-column table of distinct order IDs**. It removes the filter on `Order ID`, so `RANKX` can compare the current order with other orders. Filters on other columns, such as `Region`, still apply.
+
+### Example data
+
+| Order ID | Product | Sales |
+| --- | --- | ---: |
+| 1001 | Desk | $500 |
+| 1002 | Chair | $300 |
+| 1002 | Lamp | $100 |
+| 1003 | Shelf | $300 |
+
+Order `1002` appears twice because it contains two products. Its total sales are `$300 + $100 = $400`.
+
+### Compare the three expressions
+
+| Expression | Where it is evaluated | What it returns |
+| --- | --- | --- |
+| `Orders[Order ID]` | In a calculated column on the Chair row | The single value `1002`. |
+| `VALUES(Orders[Order ID])` | On a report visual row filtered to order `1002` | A one-column table containing only `1002`. |
+| `ALL(Orders[Order ID])` | On the same visual row, with no other filters | A one-column table containing `1001`, `1002`, and `1003`, each once. |
+
+### Rank orders by total sales
+
+Create these two **measures** separately. First, calculate total sales:
+
+```dax
+Total Sales =
+    // Add the sales amounts for all order lines in the current filter context.
+    SUM(Orders[Sales])
+```
+
+Then rank each order. To see the result, add `Orders[Order ID]`, `[Total Sales]`, and `[Order Rank by Total Sales]` to a table visual.
+
+```dax
+Order Rank by Total Sales =
+    RANKX(
+        ALL(Orders[Order ID]),  // Build the list of order IDs to compare.
+        [Total Sales],          // Calculate total sales for each ID in that list.
+        [Total Sales],          // Look up the rank of the current visual row's total.
+        DESC,                   // Give the highest total rank 1.
+        DENSE                   // After a tie, use the next consecutive rank.
+    )
+```
+
+| Order ID | Total Sales | Order Rank by Total Sales |
+| --- | ---: | ---: |
+| 1001 | $500 | 1 |
+| 1002 | $400 | 2 |
+| 1003 | $300 | 3 |
+
+**Key takeaway**
+
+On the visual row for order `1002`, `ALL(Orders[Order ID])` gives `RANKX` three orders to compare. The measure ranks `$400` against `$500`, `$400`, and `$300`, so the result is **2**. If you replace `ALL` with `VALUES`, the filter on order `1002` stays in effect. The order then competes only with itself and receives rank **1**.
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## B. Create Quick Measures
 
