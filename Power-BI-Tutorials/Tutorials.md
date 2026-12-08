@@ -46,6 +46,7 @@ comment
   - [Data Preview in Power Query Editor](#Data-Preview-in-Power-Query-Editor)
   - [Breaking Down Tables](#Breaking-Down-Tables)
   - [Add a numeric index column to a dimension table](#Add-a-numeric-index-column-to-a-dimension-table)
+  - [B. Hierarchy](#colororangetextB-Hierarchy)
 - [Create model calculations using DAX](#colororangetextCreate-model-calculations-using-DAX)
   - [A. Introduction to DAX](#colororangetextA-Introduction-to-DAX)
   - [B. What is DAX?](#colororangetextB-What-is-DAX)
@@ -928,7 +929,7 @@ The index gives each product row a numeric key. If you also need `ProductKey` in
 
 🕥 02:17:00
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Fix}}$$
+# $$\color{purple}{\text{B. Hierarchy}}$$
 **B**
 
 We're going to create a hierarchy based on the region field in the orders table. A hierarchy is a container of sorts, a way of grouping related fields together.
