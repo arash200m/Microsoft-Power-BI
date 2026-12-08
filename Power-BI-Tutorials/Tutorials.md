@@ -53,7 +53,7 @@ comment
   - [B. Create Calculated Tables](#colorpurpletextB-Create-Calculated-Tables)
   - [B. Create Calculated Columns](#colorpurpletextB-Create-Calculated-Columns)
   - [B. The RANKX function](#colorpurpletextB-The-RANKX-function)
-  - [B. ALL(Orders) in DAX](#colorpurpletextB-ALLOrdersOrder-ID-in-DAX)
+  - [B. ALL(Orders) in DAX](#colorpurpletextB-ALLOrdersOrder-ID)
   - [B. The FILTER function](#colorpurpletextB-The-FILTER-function)
   - [B. Create Quick Measures](#colorpurpletextB-Create-Quick-Measures)
   - [B. Create Measures](#colorpurpletextB-Create-Measures)
