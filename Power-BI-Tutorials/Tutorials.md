@@ -47,8 +47,8 @@ comment
   - [Breaking Down Tables](#Breaking-Down-Tables)
   - [Add a numeric index column to a dimension table](#Add-a-numeric-index-column-to-a-dimension-table)
 - [Create model calculations using DAX](#colororangetextCreate-model-calculations-using-DAX)
-  - [Introduction to DAX](#colororangetextIntroduction-to-DAX)
-  - [What is DAX?](#colororangetextWhat-is-DAX)
+  - [A. Introduction to DAX](#colororangetextA-Introduction-to-DAX)
+  - [B. What is DAX?](#colororangetextB-What-is-DAX)
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
@@ -1052,7 +1052,7 @@ To test your roles, also on the modeling tab, right next to manage rolls button 
 # $$\color{orange}{\text{Create model calculations using DAX}}$$
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{orange}{\text{Introduction to DAX}}$$
+# $$\color{orange}{\text{A. Introduction to DAX}}$$
 **A**
 
 ![08-PowerBI-SUMX-02.png](images/08-PowerBI-SUMX-02.png)   
@@ -1062,7 +1062,7 @@ To test your roles, also on the modeling tab, right next to manage rolls button 
 ![10-PowerBI-IF-Statement-01.png](images/10-PowerBI-IF-Statement-01.png)   
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{orange}{\text{What is DAX?}}$$
+# $$\color{orange}{\text{B. What is DAX?}}$$
 **B**
 🕥 02:38:00
 
