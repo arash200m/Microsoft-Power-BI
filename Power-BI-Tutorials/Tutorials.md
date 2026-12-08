@@ -46,9 +46,9 @@ comment
   - [Data Preview in Power Query Editor](#Data-Preview-in-Power-Query-Editor)
   - [Breaking Down Tables](#Breaking-Down-Tables)
   - [Add a numeric index column to a dimension table](#Add-a-numeric-index-column-to-a-dimension-table)
-- [DAX](#colororangetextDAX)
+- [Create model calculations using DAX](#colororangetextCreate-model-calculations-using-DAX)
   - [Introduction to DAX](#colororangetextIntroduction-to-DAX)
-  - [Create model calculations using DAX](#colororangetextCreate-model-calculations-using-DAX)
+  - [What is DAX?](#colororangetextWhat-is-DAX)
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
@@ -1049,7 +1049,7 @@ To test your roles, also on the modeling tab, right next to manage rolls button 
 🕥 02:31:00
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{orange}{\text{DAX}}$$
+# $$\color{orange}{\text{Create model calculations using DAX}}$$
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{orange}{\text{Introduction to DAX}}$$
@@ -1062,10 +1062,17 @@ To test your roles, also on the modeling tab, right next to manage rolls button 
 ![10-PowerBI-IF-Statement-01.png](images/10-PowerBI-IF-Statement-01.png)   
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{orange}{\text{Create model calculations using DAX}}$$
+# $$\color{orange}{\text{What is DAX?}}$$
 **B**
 🕥 02:38:00
 
+DAX stands for Data Analysis Expressions and is the formula language used in Power BI. The structure is somewhat different than basic Excel functions as you will learn in this module.
+
+DAX is a collection of functions, operators, and constants that can be used in a formula, or expression, to calculate and return one or more values.
+
+DAX context enables you to perform dynamic analysis, in which the results of a formula can change to reflect the current row or cell selection and any related data.
+
+We will be using the Sample Superstore, and Retail Sales Analysis Desktop files in this module.
 
 
 
