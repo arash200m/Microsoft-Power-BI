@@ -1063,7 +1063,7 @@ To test your roles, also on the modeling tab, right next to manage rolls button 
 ![10-PowerBI-IF-Statement-01.png](images/10-PowerBI-IF-Statement-01.png)   
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{orange}{\text{B. What is DAX?}}$$
+# $$\color{purple}{\text{B. What is DAX?}}$$
 **B**
 🕥 02:38:00
 
