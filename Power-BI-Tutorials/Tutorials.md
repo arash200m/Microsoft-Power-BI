@@ -50,14 +50,14 @@ comment
 - [Create model calculations using DAX](#colororangetextCreate-model-calculations-using-DAX)
   - [A. Introduction to DAX](#colororangetextA-Introduction-to-DAX)
   - [B. What is DAX?](#colorpurpletextB-What-is-DAX)
-  - [B. Create Calculated Tables](#B-Create-Calculated-Tables)
-  - [B. Create Calculated Columns](#B-Create-Calculated-Columns)
-  - [B. The RANKX function](#B-The-RANKX-function)
-  - [B. ALL(Orders) in DAX](#B-ALLOrdersOrder-ID-in-DAX)
-  - [B. The FILTER function](#B-The-FILTER-function)
-  - [B. Create Quick Measures](#B-Create-Quick-Measures)
-  - [B. Create Measures](#B-Create-Measures)
-  - [B. Working with Time Intelligence Functions and Key Performance Indicators](#B-Working-with-Time-Intelligence-Functions-and-Key-Performance-Indicators)
+  - [B. Create Calculated Tables](#colorpurpletextB-Create-Calculated-Tables)
+  - [B. Create Calculated Columns](#colorpurpletextB-Create-Calculated-Columns)
+  - [B. The RANKX function](#colorpurpletextB-The-RANKX-function)
+  - [B. ALL(Orders) in DAX](#colorpurpletextB-ALLOrdersOrder-ID-in-DAX)
+  - [B. The FILTER function](#colorpurpletextB-The-FILTER-function)
+  - [B. Create Quick Measures](#colorpurpletextB-Create-Quick-Measures)
+  - [B. Create Measures](#colorpurpletextB-Create-Measures)
+  - [B. Working with Time Intelligence Functions and Key Performance Indicators](#colorpurpletextB-Working-with-Time-Intelligence-Functions-and-Key-Performance-Indicators)
   - [B. First](#colorpurpletextB-First) 
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
@@ -1095,7 +1095,7 @@ DAX context enables you to perform dynamic analysis, in which the results of a f
 - Working with Time Intelligence Functions and Key Performance Indicators
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-## B. Create Calculated Tables
+# $$\color{purple}{\text{B. Create Calculated Tables}$$
 🕥 02:40:00
 
 We're going to start by using the distinct function in DAX to create a calculated table that will return one column of all of the distinct order IDs from the orders table.
@@ -1143,7 +1143,7 @@ Choose **New column** when you need a value for every existing row, such as ship
 Distinct Order Count = DISTINCT(Orders[Order ID])
 ```
 <!-----------------------------------------------------------------------------------------><hr /> 
-## B. Create Calculated Columns
+# $$\color{purple}{\text{B. Create Calculated Columns}$$
 
 ```dax
 Days to Ship =
@@ -1205,7 +1205,7 @@ In **Report view**, add `Days to Ship` to the **Filters** pane and set it to **i
 
 In your imported Superstore model, Power BI stores `Days to Ship` for each row and recalculates it when the data refreshes. A report filter changes which rows you see. Each row keeps its calculated shipping time.
 <!-----------------------------------------------------------------------------------------><hr /> 
-## B. The RANKX function
+# $$\color{purple}{\text{B. The RANKX function}$$
 
 `RANKX` returns the position of a value compared with other values. In your `Orders` table, you can use it to answer: **“Where does this row’s sales amount rank among all sales amounts?”**
 
@@ -1418,7 +1418,7 @@ Order Rank by Total Sales =
 **Key takeaway**  
 `table` chooses the competitors, `expression` calculates each competitor’s score, and `value` selects the score whose rank you want.
 <!-----------------------------------------------------------------------------------------><hr /> 
-## B. ALL(Orders[Order ID]) in DAX
+# $$\color{purple}{\text{B. ALL(Orders[Order ID])}}$$
 
 `Orders[Order ID]` refers to the **Order ID column** in the `Orders` table. When you use it in a calculated column, DAX reads the ID from the current row. This is called **row context**.
 
@@ -1476,7 +1476,7 @@ Order Rank by Total Sales =
 
 On the visual row for order `1002`, `ALL(Orders[Order ID])` gives `RANKX` three orders to compare. The measure ranks `$400` against `$500`, `$400`, and `$300`, so the result is **2**. If you replace `ALL` with `VALUES`, the filter on order `1002` stays in effect. The order then competes only with itself and receives rank **1**.
 <!-----------------------------------------------------------------------------------------><hr /> 
-## B. The FILTER function
+# $$\color{purple}{\text{B. The FILTER function}}$$
 
 `FILTER` evaluates a condition for each row of a table and returns a table containing the rows that pass. The result has the same columns as the input. You can display it as a calculated table or pass it to another function, such as `COUNTROWS` or `RANKX`.
 
@@ -1594,13 +1594,14 @@ With no report filters, the qualifying totals are **$500** and **$400**. A hypot
 
 Before writing the condition, ask **“What does one row of my input table represent?”** `FILTER(Orders, ...)` tests one order line at a time. `FILTER(VALUES(Orders[Order ID]), ...)` tests one distinct order ID at a time. That choice determines whether the $300 Chair and $100 Lamp are tested separately or together as a $400 order.
 <!-----------------------------------------------------------------------------------------><hr /> 
-## B. Create Quick Measures
+# $$\color{purple}{\text{B. Create Quick Measures}}$$
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## B. Create Measures
+# $$\color{purple}{\text{B. Create Measurest}}$$
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-## B. Working with Time Intelligence Functions and Key Performance Indicators
+# $$\color{purple}{\text{B. Working with Time Intelligence Functions and Key Performance Indicators}}$$
 
 
 
