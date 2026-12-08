@@ -50,6 +50,7 @@ comment
 - [Create model calculations using DAX](#colororangetextCreate-model-calculations-using-DAX)
   - [A. Introduction to DAX](#colororangetextA-Introduction-to-DAX)
   - [B. What is DAX?](#colorpurpletextB-What-is-DAX)
+  - [B. What is DAX?](#colorpurpletextB-What-is-DAX)
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
@@ -59,9 +60,9 @@ comment
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )   
-- [A.Conditional Formating](#colororangetextAConditional-Formating)   
+- [A. First](#colororangetextA-First)   
 - [...........](#colororangetext........... )   
-- [B.First Title](#colorpurpletextBFirst-Title)   
+- [B. First](#colorpurpletextB-First)   
 - [...........](#colorpurpletext........... )   
 - [Terminology](#colororangetextTerminology)   
 - [22222. The Promise-Based ,`async/await` (Pattern) in Node.js](#22222-The-Promise-Based-asyncawait-Pattern-in-Nodejs)   
@@ -1074,19 +1075,39 @@ DAX is a collection of functions, operators, and constants that can be used in a
 DAX context enables you to perform dynamic analysis, in which the results of a formula can change to reflect the current row or cell selection and any related data.
 
 
+- Create Calculated Tables
+- Create Calculated Columns
+- Create Quick Measures
+- Create Measures
+- Working with Time Intelligence Functions and Key Performance Indicators
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+## B. Create Calculated Tables
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+## B. Create Calculated Columns
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+## B. Create Quick Measures
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+## B. Create Measures
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+## B. Working with Time Intelligence Functions and Key Performance Indicators
 
 
 
 
 🕥 02:00:00
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Fix}}$$
+# $$\color{purple}{\text{B. First}}$$
 **B**
 
 
 🕥 02:00:00
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{Fix}}$$
+# $$\color{purple}{\text{B. First}}$$
 **B**
 
 
@@ -1106,14 +1127,14 @@ DAX context enables you to perform dynamic analysis, in which the results of a f
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 🕚 01:29:00 
-# $$\color{orange}{\text{A.Conditional Formating}}$$
+# $$\color{orange}{\text{A. First}}$$
 **A**
 
 
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 🕥 56:30
-# $$\color{purple}{\text{B.First Title}}$$
+# $$\color{purple}{\text{B. First}}$$
 **B**
 
 <hr />
