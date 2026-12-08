@@ -50,7 +50,13 @@ comment
 - [Create model calculations using DAX](#colororangetextCreate-model-calculations-using-DAX)
   - [A. Introduction to DAX](#colororangetextA-Introduction-to-DAX)
   - [B. What is DAX?](#colorpurpletextB-What-is-DAX)
-  - [B. What is DAX?](#colorpurpletextB-What-is-DAX)
+  - [B. Create Calculated Tables](#B-Create-Calculated-Tables)
+  - [B. Create Calculated Columns](#B-Create-Calculated-Columns)
+  - [B. The RANKX function](#B-The-RANKX-function)
+  - [B. Create Quick Measures](#B-Create-Quick-Measures)
+  - [B. Create Measures](#B-Create-Measures)
+  - [B. Working with Time Intelligence Functions and Key Performance Indicators](#B-Working-with-Time-Intelligence-Functions-and-Key-Performance-Indicators)
+  - [B. First](#colorpurpletextB-First) 
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
 - [...........](#colororangetext........... )
@@ -67,6 +73,11 @@ comment
 - [Terminology](#colororangetextTerminology)   
 - [22222. The Promise-Based ,`async/await` (Pattern) in Node.js](#22222-The-Promise-Based-asyncawait-Pattern-in-Nodejs)   
 
+
+
+
+
+B. Working with Time Intelligence Functions and Key Performance Indicators
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 
@@ -1157,7 +1168,9 @@ Right-click the `Orders` table in the **Data** pane and select **New column**. A
 
 ### Step 3 — Enter the DAX formula
 
-Replace the entire placeholder with the following formula and press **Enter**.
+Replace the entire placeholder with the following formula and press **Enter**.    
+
+in the formular bar:
 
 ```dax
 Days to Ship =
@@ -1189,6 +1202,76 @@ In **Report view**, add `Days to Ship` to the **Filters** pane and set it to **i
 **Key takeaway**
 
 In your imported Superstore model, Power BI stores `Days to Ship` for each row and recalculates it when the data refreshes. A report filter changes which rows you see. Each row keeps its calculated shipping time.
+<!-----------------------------------------------------------------------------------------><hr /> 
+## B. The RANKX function
+
+`RANKX` returns the position of a value compared with other values. In your `Orders` table, you can use it to answer: **“Where does this row’s sales amount rank among all sales amounts?”**
+
+### 1. Create the calculated column
+
+In Power BI Desktop, right-click the `Orders` table, select **New column**, and enter:
+
+```dax
+Sales Ranking Highest =
+    RANKX(
+        Orders,         // Compare all rows in the Orders table.
+        Orders[Sales]   // Read the Sales amount from each row.
+    )
+```
+
+`RANKX` is an **iterator**. This means it evaluates an expression once for each row of a table. Here, the expression is simply `Orders[Sales]`. By default, the highest sales amount receives rank `1`.
+
+### 2. Follow one row through the calculation
+
+Suppose `Orders` contains these four rows:
+
+| Order ID | Product | Sales | Sales Ranking Highest |
+| --- | --- | ---: | ---: |
+| 1001 | Desk | $500 | 1 |
+| 1002 | Chair | $300 | 2 |
+| 1002 | Lamp | $100 | 4 |
+| 1003 | Shelf | $300 | 2 |
+
+To understand why the **Lamp** receives rank `4`:
+
+1. **Build the comparison list.** `RANKX` reads `Sales` from every row in `Orders`: `500`, `300`, `100`, `300`.
+2. **Identify the value to rank.** Power BI is calculating the column for the Lamp row, so the current value is `100`.
+3. **Find its position.** Three rows have a higher sales amount. The Lamp therefore receives rank `4`.
+
+Notice that order `1002` appears twice. Your formula ranks each **order line** separately. To rank whole orders by revenue, you would first total the sales for each `Order ID`.
+
+### 3. Understand the five arguments
+
+| Argument | Required? | What it controls |
+| --- | --- | --- |
+| `table` | Yes | Which rows participate in the comparison. Here, `Orders` supplies all order lines. |
+| `expression` | Yes | What to evaluate for each row. Here, `Orders[Sales]` supplies each line’s sales amount. |
+| `value` | No | The specific value whose rank you want. When omitted in this calculated column, DAX uses the current row’s sales amount. |
+| `order` | No | `DESC` gives the highest value rank `1` and is the default. `ASC` gives the lowest value rank `1`. |
+| `ties` | No | `SKIP` leaves a gap after tied values and is the default. `DENSE` gives the next distinct value the next consecutive rank. |
+
+### 4. Choose how to handle ties
+
+Both methods give equal sales amounts the same rank. The difference appears on the row **after** the tie.
+
+| Sales | `SKIP` (default) | `DENSE` |
+| ---: | ---: | ---: |
+| $500 | 1 | 1 |
+| $300 | 2 | 2 |
+| $300 | 2 | 2 |
+| $100 | 4 | 3 |
+
+To use dense ranking, write:
+
+```dax
+Sales Ranking Dense =
+    // The empty third argument tells DAX to rank the current row's sales.
+    RANKX(Orders, Orders[Sales], , DESC, DENSE)
+```
+
+**Key takeaway**
+
+Your calculated column answers “Where does this order line rank across the entire Orders table?” Power BI stores that rank when it calculates the column. If you filter a report to one region, the visible rows keep their original ranks. To recalculate ranks within the selected region, use a measure designed to respond to that filter.
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## B. Create Quick Measures
 
