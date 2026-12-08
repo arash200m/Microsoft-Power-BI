@@ -1083,6 +1083,23 @@ DAX context enables you to perform dynamic analysis, in which the results of a f
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## B. Create Calculated Tables
+🕥 02:40:00
+
+We're going to start by using the distinct function in DAX to create a calculated table that will return one column of all of the distinct order IDs from the orders table.
+
+```dax
+// In Power BI Desktop, select Modeling → New table.
+Distinct Order Count =
+    // Return a one-column table with one row per distinct Order ID.
+    DISTINCT(Orders[Order ID])
+```
+
+- Shortly
+
+```dax
+Distinct Order Count = DISTINCT(Orders[Order ID])
+```
+
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## B. Create Calculated Columns
