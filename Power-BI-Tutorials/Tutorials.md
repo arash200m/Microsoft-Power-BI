@@ -1087,23 +1087,108 @@ DAX context enables you to perform dynamic analysis, in which the results of a f
 
 We're going to start by using the distinct function in DAX to create a calculated table that will return one column of all of the distinct order IDs from the orders table.
 
+## Create a calculated column in Power BI Desktop
+
+A **calculated column** adds one value to each row of an existing table. For example, you can add `Days to Ship` to the `Orders` table using the order date and ship date from each row.
+
+1. **Open the table.** Open `Sample Superstore.pbix`, select **Table view** on the left, and choose `Orders` in the **Data** pane.
+2. **Check the dates.** Select `Order Date`, then check **Column tools → Data type**. It should be **Date** or **Date/time**. Repeat for `Ship Date`.
+3. **Create the column.** Right-click `Orders` in the **Data** pane and select **New column**.
+4. **Enter the formula.** Replace `Column =` in the formula bar with the following DAX and press **Enter**.
+
 ```dax
-// In Power BI Desktop, select Modeling → New table.
-Distinct Order Count =
+Days to Ship =
+    DATEDIFF(
+        Orders[Order Date],  // Start date for this row
+        Orders[Ship Date],   // End date for this row
+        DAY                  // Count calendar-day boundaries
+    )
+```
+
+5. **Check the result.** Find `Days to Ship` in the `Orders` table. If an order was placed on **1 December** and shipped on **4 December**, its value should be `3`. An order shipped on the same day should show `0`.
+
+## Create a calculated table in Power BI Desktop
+
+A **calculated table** creates a separate table in the model. For example, if an order contains several products, its `Order ID` may appear on several rows in `Orders`. You can create a table that lists each order ID once.
+
+1. Select **Modeling → New table**.
+2. Replace the placeholder in the formula bar with the following DAX and press **Enter**.
+
+```dax
+Distinct Orders =
     // Return a one-column table with one row per distinct Order ID.
     DISTINCT(Orders[Order ID])
 ```
 
-- Shortly
+3. In **Table view**, select the new `Distinct Orders` table. If `Orders[Order ID]` contains `1001`, `1001`, and `1002`, the new table contains two rows: `1001` and `1002`.
+
+**Key takeaway**
+
+Choose **New column** when you need a value for every existing row, such as shipping time. Choose **New table** when you need a separate set of rows, such as a list of distinct orders.
 
 ```dax
 Distinct Order Count = DISTINCT(Orders[Order ID])
 ```
-
-
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## B. Create Calculated Columns
 
+```dax
+Days to Ship =
+    // Count the days between the order date and the ship date for each row.
+    DATEDIFF(
+        Orders[Order Date].[Date],  // Start date
+        Orders[Ship Date].[Date],   // End date
+        DAY                         // Return the difference in days
+    )
+```
+
+A **calculated column** uses a DAX formula to produce one value for each row in a table. In this example, the `Orders` table already contains `Order Date` and `Ship Date`. We’ll use those two columns to create a third one, `Days to Ship`.
+
+### Step 1 — Open the Orders table
+
+1. Open `Sample Superstore.pbix` in **Power BI Desktop**.
+2. Select **Table view** using the table icon on the left.
+3. In the **Data** pane, select the `Orders` table.
+4. Select `Order Date`, then check **Column tools → Data type**. It should be **Date** or **Date/time**. Do the same for `Ship Date`.
+
+### Step 2 — Create the column
+
+Right-click the `Orders` table in the **Data** pane and select **New column**. A formula bar appears with a placeholder such as `Column =`.
+
+### Step 3 — Enter the DAX formula
+
+Replace the entire placeholder with the following formula and press **Enter**.
+
+```dax
+Days to Ship =
+    // Count how many calendar-day boundaries the order crossed before shipping.
+    DATEDIFF(
+        Orders[Order Date],  // Start date from the current row
+        Orders[Ship Date],   // End date from the same row
+        DAY                  // Count in calendar days, including weekends
+    )
+```
+
+`Days to Ship` is the name of the new column. `DATEDIFF` takes three arguments in order: the start date, the end date, and the interval to count. The formula references the date columns directly, so you can omit the `.[Date]` suffix shown in the earlier screenshot.
+
+### Step 4 — Check the result
+
+Find `Days to Ship` in the `Orders` table and compare it with the two source dates. For example:
+
+| Order ID | Order Date | Ship Date | Days to Ship |
+| --- | --- | --- | ---: |
+| 1001 | 1 Dec 2026 | 4 Dec 2026 | 3 |
+| 1002 | 2 Dec 2026 | 2 Dec 2026 | 0 |
+
+For order `1001`, DAX reads **1 Dec** and **4 Dec** from the same row and returns `3`. For order `1002`, both dates are the same, so it returns `0`. This ability to read values from the row currently being evaluated is called **row context**.
+
+### Step 5 — Use the column in a report
+
+In **Report view**, add `Days to Ship` to the **Filters** pane and set it to **is greater than 2**. In the example above, order `1001` meets that condition because it took three days to ship.
+
+**Key takeaway**
+
+In your imported Superstore model, Power BI stores `Days to Ship` for each row and recalculates it when the data refreshes. A report filter changes which rows you see. Each row keeps its calculated shipping time.
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## B. Create Quick Measures
 
