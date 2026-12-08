@@ -1272,6 +1272,149 @@ Sales Ranking Dense =
 **Key takeaway**
 
 Your calculated column answers “Where does this order line rank across the entire Orders table?” Power BI stores that rank when it calculates the column. If you filter a report to one region, the visible rows keep their original ranks. To recalculate ranks within the selected region, use a measure designed to respond to that filter.
+
+### Rank sales from lowest to highest
+
+```dax
+Sales Ranking Lowest =
+    // ASC gives the lowest sales amount rank 1.
+    // DENSE gives equal amounts the same rank and leaves no gaps.
+    RANKX(Orders, Orders[Sales], , ASC, DENSE)
+```
+
+| Order ID | Product | Sales | Sales Ranking Lowest |
+| --- | --- | ---: | ---: |
+| 1001 | Desk | $500 | 3 |
+| 1002 | Chair | $300 | 2 |
+| 1002 | Lamp | $100 | 1 |
+| 1003 | Shelf | $300 | 2 |
+
+The empty third argument tells `RANKX` to rank the current row’s sales amount. Lamp ranks `1` at $100. Chair and Shelf share rank `2` at $300. Because `DENSE` leaves no gaps after a tie, Desk ranks `3` at $500.
+
+## Understanding the first three arguments of RANKX
+
+Think of the arguments as three questions:
+
+| Argument | Question it answers | Example |
+| --- | --- | --- |
+| `table` | Which rows form the comparison group? | All order lines, selected order lines, or one row per order |
+| `expression` | What number should DAX calculate for each row in that group? | Sales, profit, or total sales per order |
+| `value` | Which number do I want to rank against those results? | The current row’s sales, a fixed amount such as `400`, or a measure |
+
+The fourth and fifth arguments below stay the same so you can focus on the first three. `DESC` ranks the highest amount first, and `DENSE` leaves no gaps after ties.
+
+### Sample Orders table
+
+| Order ID | Product | Sales | Profit |
+| --- | --- | ---: | ---: |
+| 1001 | Desk | $500 | $40 |
+| 1002 | Chair | $300 | $90 |
+| 1002 | Lamp | $100 | $25 |
+| 1003 | Shelf | $300 | $60 |
+
+### 1. Change `table` — choose which rows compete
+
+Suppose you want to know where **$300** ranks. Both formulas below are measures. The expression and target value stay the same.
+
+```dax
+Rank of 300 Among All Lines =
+    // Compare 300 with every sales amount in Orders.
+    RANKX(ALL(Orders), Orders[Sales], 300, DESC, DENSE)
+```
+
+```dax
+Rank of 300 Within Order 1002 =
+    // Compare 300 with only the lines belonging to order 1002.
+    RANKX(
+        FILTER(ALL(Orders), Orders[Order ID] = 1002),
+        Orders[Sales],
+        300,
+        DESC,
+        DENSE
+    )
+```
+
+| `table` argument | Sales amounts compared | Rank of $300 |
+| --- | --- | ---: |
+| `ALL(Orders)` | $500, $300, $100, $300 | 2 |
+| `FILTER(ALL(Orders), Orders[Order ID] = 1002)` | $300, $100 | 1 |
+
+The same $300 ranks second overall and first within order `1002`. This example assumes `Order ID` is numeric. For a text ID, use `"1002"`.
+
+### 2. Change `expression` — choose what to rank by
+
+Create these as **calculated columns** in `Orders`. Both compare the same four rows. Leaving the third argument empty tells DAX to rank the expression’s value for the current row.
+
+```dax
+Sales Rank =
+    // Evaluate Sales for each order line.
+    RANKX(Orders, Orders[Sales], , DESC, DENSE)
+```
+
+```dax
+Profit Rank =
+    // Evaluate Profit for each order line.
+    RANKX(Orders, Orders[Profit], , DESC, DENSE)
+```
+
+| Product | Sales | Sales Rank | Profit | Profit Rank |
+| --- | ---: | ---: | ---: | ---: |
+| Desk | $500 | 1 | $40 | 3 |
+| Chair | $300 | 2 | $90 | 1 |
+| Lamp | $100 | 3 | $25 | 4 |
+| Shelf | $300 | 2 | $60 | 2 |
+
+Desk leads by sales, while Chair leads by profit. The expression can also be a calculation. For example, `DIVIDE(Orders[Profit], Orders[Sales])` ranks each line by its profit margin.
+
+### 3. Change `value` — choose the number to look up
+
+The third argument is useful when you want to rank a **target amount**. The target can even be an amount that does not appear in the table.
+
+```dax
+Rank of Sales Target =
+    // Find where a hypothetical $400 sale would rank.
+    RANKX(ALL(Orders), Orders[Sales], 400, DESC, DENSE)
+```
+
+| `value` argument | Meaning | Result in this example |
+| --- | --- | --- |
+| Omitted | In a calculated column, use the current row’s expression value. | Chair’s $300 ranks `2`. |
+| `400` | Find where $400 fits among the sales amounts. | `2`, because $500 is higher and $300 is lower. |
+| `600` | Find where $600 fits. | `1`, because it exceeds every sale. |
+| `[Sales Target]` | Use the number returned by an existing measure. | If the measure returns $250, the rank is `3`, after $500 and $300. |
+
+### 4. Put it together — rank whole orders by total sales
+
+Order `1002` has two lines. To rank the **whole order**, first create a measure for total sales:
+
+```dax
+Total Sales =
+    SUM(Orders[Sales])
+```
+
+Then create this second measure and use it in a table visual with `Orders[Order ID]`:
+
+```dax
+Order Rank by Total Sales =
+    RANKX(
+        ALL(Orders[Order ID]),  // Table: one row per order ID, across all IDs.
+        [Total Sales],          // Expression: calculate the total for each order.
+        [Total Sales],          // Value: rank the total for the order on this visual row.
+        DESC,
+        DENSE
+    )
+```
+
+| Order ID | Total Sales | Order Rank |
+| --- | ---: | ---: |
+| 1001 | $500 | 1 |
+| 1002 | $400 | 2 |
+| 1003 | $300 | 3 |
+
+**Why does `[Total Sales]` appear twice?** The second argument runs once for each order ID to build the comparison list: `$500`, `$400`, `$300`. The third argument supplies the one number to look up. On the visual row for order `1002`, that number is `$400`, so the result is `2`.
+
+**Key takeaway**  
+`table` chooses the competitors, `expression` calculates each competitor’s score, and `value` selects the score whose rank you want.
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## B. Create Quick Measures
 
