@@ -54,6 +54,7 @@ comment
   - [B. Create Calculated Columns](#B-Create-Calculated-Columns)
   - [B. The RANKX function](#B-The-RANKX-function)
   - [B. ALL(Orders) in DAX](#B-ALLOrdersOrder-ID-in-DAX)
+  - [B. The FILTER function](#B-The-FILTER-function)
   - [B. Create Quick Measures](#B-Create-Quick-Measures)
   - [B. Create Measures](#B-Create-Measures)
   - [B. Working with Time Intelligence Functions and Key Performance Indicators](#B-Working-with-Time-Intelligence-Functions-and-Key-Performance-Indicators)
@@ -1474,6 +1475,124 @@ Order Rank by Total Sales =
 **Key takeaway**
 
 On the visual row for order `1002`, `ALL(Orders[Order ID])` gives `RANKX` three orders to compare. The measure ranks `$400` against `$500`, `$400`, and `$300`, so the result is **2**. If you replace `ALL` with `VALUES`, the filter on order `1002` stays in effect. The order then competes only with itself and receives rank **1**.
+<!-----------------------------------------------------------------------------------------><hr /> 
+## B. The FILTER function
+
+`FILTER` evaluates a condition for each row of a table and returns a table containing the rows that pass. The result has the same columns as the input. You can display it as a calculated table or pass it to another function, such as `COUNTROWS` or `RANKX`.
+
+### 1. Understand the two arguments
+
+```dax
+FILTER(<table>, <condition>)
+```
+
+| Argument | What it means | Example |
+| --- | --- | --- |
+| `table` | The rows DAX should examine. This can be a model table or an expression that returns a table. | `Orders`, `VALUES(Orders[Order ID])`, or `ALL(Orders[Order ID])` |
+| `condition` | A test that returns `TRUE` or `FALSE` for the row being examined. | `Orders[Sales] >= 300` |
+
+### 2. Follow FILTER row by row
+
+Suppose you want to see every order line with sales of **at least $300**. In Power BI Desktop, select **Modeling → New table** and enter:
+
+```dax
+High Value Order Lines =
+    FILTER(
+        Orders,                // Examine one order line at a time.
+        Orders[Sales] >= 300   // Keep the line if its sales are $300 or more.
+    )
+```
+
+| Order ID | Product | Sales | Does the row pass? |
+| --- | --- | ---: | --- |
+| 1001 | Desk | $500 | Yes |
+| 1002 | Chair | $300 | Yes |
+| 1002 | Lamp | $100 | No |
+| 1003 | Shelf | $300 | Yes |
+
+For the Chair row, `Orders[Sales]` means `$300`, so the condition is true. For the Lamp row, it means `$100`, so the condition is false. This ability to read the value from the row currently being examined is called **row context**.
+
+The resulting table contains **Desk, Chair, and Shelf**. The last column above explains the test and is not added by DAX. If you change `>= 300` to `> 300`, only Desk passes.
+
+### 3. Count the matching rows in a measure
+
+Suppose you want a card showing **how many order lines** meet the threshold. Select **Modeling → New measure** and enter:
+
+```dax
+High Value Line Count =
+    COUNTROWS(
+        FILTER(
+            Orders,               // Start with the rows visible to this measure.
+            Orders[Sales] >= 300   // Keep qualifying lines.
+        )
+    )
+```
+
+With all four rows visible, the card shows **3**. If a slicer selects order `1002`, the measure starts with Chair and Lamp. Only Chair passes, so the card shows **1**.
+
+The slicer supplies the **filter context**: it determines which rows are available. `FILTER` then supplies the **row context**: it tests each available row individually. A measure repeats this calculation when the slicer changes. In an imported model, the calculated table from Example 2 is built during model calculation or refresh.
+
+### 4. Filter whole orders by their total sales
+
+“Which **lines** reached $400?” and “Which **orders** reached $400?” give different answers. Order `1002` contains a $300 Chair and a $100 Lamp. Neither line reaches $400, but together they do.
+
+First, create this measure if you do not already have it:
+
+```dax
+Total Sales =
+    SUM(Orders[Sales])
+```
+
+Then create a second measure:
+
+```dax
+Sales from Orders of at Least 400 =
+    VAR QualifyingOrders =
+        FILTER(
+            VALUES(Orders[Order ID]),  // Examine each visible order ID once.
+            [Total Sales] >= 400       // Test the total for that order.
+        )
+    RETURN
+        CALCULATE(
+            [Total Sales],            // Sum sales for the qualifying orders.
+            QualifyingOrders
+        )
+```
+
+| Order ID | How the order total is calculated | Passes `>= 400`? |
+| --- | --- | --- |
+| 1001 | $500 | Yes |
+| 1002 | $300 + $100 = $400 | Yes |
+| 1003 | $300 | No |
+
+**Result: $900.** `VALUES` supplies three distinct order IDs. Inside `FILTER`, calling the measure `[Total Sales]` makes DAX evaluate sales for the order ID it is currently examining. `FILTER` returns IDs `1001` and `1002`. Finally, `CALCULATE` uses those IDs to calculate `$500 + $400`.
+
+For a simple column test, DAX can express the calculation directly, such as `CALCULATE([Total Sales], Orders[Sales] >= 400)`. With this sample, that returns **$500**. Use the order-level version above when the test depends on a measure evaluated for each order.
+
+### 5. Use FILTER to choose which orders RANKX compares
+
+```dax
+Rank of 450 Among Qualifying Orders =
+    VAR QualifyingOrders =
+        FILTER(
+            ALL(Orders[Order ID]),  // Consider all order IDs under other active filters.
+            [Total Sales] >= 400    // Keep orders whose total reaches $400.
+        )
+    RETURN
+        RANKX(
+            QualifyingOrders,      // Comparison table returned by FILTER.
+            [Total Sales],         // Compare order totals.
+            450,                   // Find where a hypothetical $450 order would rank.
+            DESC,
+            DENSE
+        )
+```
+
+With no report filters, the qualifying totals are **$500** and **$400**. A hypothetical **$450** order falls between them, so `RANKX` returns **2**.
+
+**Key takeaway**
+
+Before writing the condition, ask **“What does one row of my input table represent?”** `FILTER(Orders, ...)` tests one order line at a time. `FILTER(VALUES(Orders[Order ID]), ...)` tests one distinct order ID at a time. That choice determines whether the $300 Chair and $100 Lamp are tested separately or together as a $400 order.
 <!-----------------------------------------------------------------------------------------><hr /> 
 ## B. Create Quick Measures
 
