@@ -1476,6 +1476,112 @@ Order Rank by Total Sales =
 
 On the visual row for order `1002`, `ALL(Orders[Order ID])` gives `RANKX` three orders to compare. The measure ranks `$400` against `$500`, `$400`, and `$300`, so the result is **2**. If you replace `ALL` with `VALUES`, the filter on order `1002` stays in effect. The order then competes only with itself and receives rank **1**.
 <!-----------------------------------------------------------------------------------------><hr /> 
+## What are “visible rows” and a “report slicer” in Power BI?
+
+Imagine a Power BI report showing **Total Sales: $1,200**. You select order `1002` from a list, and the total changes to **$400**.
+
+- The **slicer** is the list you clicked.
+- The **filter** is the condition your click created: `Order ID = 1002`.
+- The **visible rows** are the rows that satisfy that condition and contribute to the calculation.
+
+### 1. Start with the data
+
+Suppose your `Orders` table contains four rows. Each row represents one product line in an order.
+
+| Order ID | Product | Sales |
+| --- | --- | ---: |
+| 1001 | Desk | $500 |
+| 1002 | Chair | $300 |
+| 1002 | Lamp | $100 |
+| 1003 | Shelf | $300 |
+
+Notice that **four rows represent three orders**. Order `1002` occupies two rows because the customer bought two products.
+
+### 2. What does the slicer look like?
+
+A **slicer** is an interactive filter you place on a report page. It can appear as a list, a dropdown, or buttons. You choose which field supplies its options.
+
+If you create a list slicer using `Orders[Order ID]`, the reader sees three choices:
+
+- `1001`
+- `1002`
+- `1003`
+
+Why does `1002` appear only once in the slicer? The slicer lists the different values you can select. Selecting that one value can match several rows in the underlying table.
+
+Think of the filter dropdown on an Excel column: you choose one value, and every matching row passes the filter. A Power BI slicer makes that choice available directly on the report page.
+
+### 3. What happens when you select 1002?
+
+Assume the slicer filters a **Total Sales** card on the same page and there are no other filters. Here is how each row contributes to the card:
+
+| Order ID | Product | Sales | Before selection | After selecting `1002` |
+| --- | --- | ---: | --- | --- |
+| 1001 | Desk | $500 | Included | Excluded |
+| 1002 | Chair | $300 | Included | Included |
+| 1002 | Lamp | $100 | Included | Included |
+| 1003 | Shelf | $300 | Included | Excluded |
+| **Total Sales** | | | **$1,200** | **$400** |
+
+When someone says **“two rows are visible,”** they mean that **DAX can use the Chair and Lamp rows for this calculation**. The card itself displays just one number, `$400`. You can therefore have two visible data rows even when you see zero individual rows on the screen.
+
+All four rows are still stored in `Orders`. Clear the slicer selection and the card shows `$1,200` again.
+
+### 4. Why does the same DAX formula give different answers?
+
+Suppose the card uses this measure:
+
+```dax
+Total Sales =
+    // Add the Sales amounts for the rows included in this calculation.
+    SUM(Orders[Sales])
+```
+
+The formula stays the same. What changes is its **filter context**: the set of filters in effect when Power BI evaluates it.
+
+| Slicer selection | Rows available to `SUM` | Calculation | Card result |
+| --- | --- | --- | ---: |
+| Selection cleared | Desk, Chair, Lamp, Shelf | 500 + 300 + 100 + 300 | $1,200 |
+| `1001` | Desk | 500 | $500 |
+| `1002` | Chair, Lamp | 300 + 100 | $400 |
+| `1003` | Shelf | 300 | $300 |
+
+A slicer is one way to create filter context. A visual can add its own filter too. For example, keep `1002` selected and put `Product` and `[Total Sales]` in a table visual:
+
+| Product | Total Sales |
+| --- | ---: |
+| Chair | $300 |
+| Lamp | $100 |
+| **Total** | **$400** |
+
+On the **Chair** row, two conditions apply together: `Order ID = 1002` from the slicer, and `Product = Chair` from the visual. Only the Chair line contributes `$300`. On the **Total** row, the slicer still applies, but both products contribute. That is why “visible” always means **visible to this particular calculation**.
+
+### 5. How this explains Orders, VALUES, and ALL
+
+Now return to your three DAX expressions. Suppose you put each count on its own card and select `1002` in the Order ID slicer.
+
+| DAX expression | What DAX counts | Result |
+| --- | --- | ---: |
+| `COUNTROWS(Orders)` | Both matching order lines: Chair and Lamp. | **2** |
+| `COUNTROWS(VALUES(Orders[Order ID]))` | The distinct order IDs among those two lines: `1002`. | **1** |
+| `COUNTROWS(ALL(Orders[Order ID]))` | The distinct order IDs after removing the filter on `Order ID`: `1001`, `1002`, `1003`. | **3** |
+
+The third result is `3` because the Order ID slicer is the only filter in this example. `ALL(Orders[Order ID])` removes the filter on that specific column. Filters on other columns can still affect the result.
+
+### 6. Try it in Power BI Desktop
+
+1. In **Report view**, add a **Table** visual containing `Order ID`, `Product`, and `Sales`.
+2. Click a blank area of the canvas and add a **Slicer** visual. Add `Orders[Order ID]` as its field. Choose a list or dropdown style so you can select individual IDs.
+3. Add a **Card** visual containing the `[Total Sales]` measure.
+4. Select one order ID in the slicer. Watch the table show its matching lines and the card sum their sales.
+5. Clear the selection. Watch the other lines return and the total change back.
+
+If you use your own Superstore data, choose an order that appears on multiple lines. The numbers will differ, but you will see the same behaviour.
+
+**Key takeaway**
+
+A **slicer** is what the reader clicks. **Filter context** is the set of conditions in effect. **Visible rows** are the rows that pass those conditions for the calculation being evaluated.
+<!-----------------------------------------------------------------------------------------><hr /> 
 ## Three ways to choose a table in DAX
 
 #### What is the difference between Orders, VALUES(Orders[Order ID]), and ALL(Orders[Order ID])? Could you show what each one returns using the same sample table?
