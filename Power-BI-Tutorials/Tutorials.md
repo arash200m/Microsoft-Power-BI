@@ -1582,6 +1582,21 @@ If you use your own Superstore data, choose an order that appears on multiple li
 
 A **slicer** is what the reader clicks. **Filter context** is the set of conditions in effect. **Visible rows** are the rows that pass those conditions for the calculation being evaluated.
 <!-----------------------------------------------------------------------------------------><hr /> 
+## What is a card in Power BI?
+
+A **card** is a visual on a report page that displays a summary value, such as **Total Sales**.
+
+For example, when you select order `1002` in the slicer, two rows contribute to the calculation:
+
+| Product | Sales |
+| --- | ---: |
+| Chair | $300 |
+| Lamp | $100 |
+
+The `Total Sales` measure adds `$300 + $100`, and the card displays **Total Sales: $400**.
+
+**Key takeaway:** The slicer selects the order, the measure calculates the total, and the card displays the result.
+<!-----------------------------------------------------------------------------------------><hr /> 
 ## Three ways to choose a table in DAX
 
 #### What is the difference between Orders, VALUES(Orders[Order ID]), and ALL(Orders[Order ID])? Could you show what each one returns using the same sample table?
