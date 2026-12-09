@@ -1476,6 +1476,82 @@ Order Rank by Total Sales =
 
 On the visual row for order `1002`, `ALL(Orders[Order ID])` gives `RANKX` three orders to compare. The measure ranks `$400` against `$500`, `$400`, and `$300`, so the result is **2**. If you replace `ALL` with `VALUES`, the filter on order `1002` stays in effect. The order then competes only with itself and receives rank **1**.
 <!-----------------------------------------------------------------------------------------><hr /> 
+## Three ways to choose a table in DAX
+
+#### What is the difference between Orders, VALUES(Orders[Order ID]), and ALL(Orders[Order ID])? Could you show what each one returns using the same sample table?
+
+All three expressions can be the first argument of `FILTER` or `RANKX`. The expression you choose determines **what one row represents** and **which filters apply**.
+
+### Sample Orders table
+
+| Order ID | Product | Sales |
+| --- | --- | ---: |
+| 1001 | Desk | $500 |
+| 1002 | Chair | $300 |
+| 1002 | Lamp | $100 |
+| 1003 | Shelf | $300 |
+
+For all three examples, assume a report slicer on `Orders[Order ID]` selects **1002** and there are no other filters.
+
+### 1. `Orders` — return the visible order lines
+
+`Orders` returns every column from the rows visible in the current filter context. Order `1002` contains two products, so both rows appear.
+
+| Order ID | Product | Sales |
+| --- | --- | ---: |
+| 1002 | Chair | $300 |
+| 1002 | Lamp | $100 |
+
+### 2. `VALUES(Orders[Order ID])` — return the visible distinct IDs
+
+`VALUES` keeps the slicer filter and returns a table with one column. Both visible rows have the same ID, so `1002` appears once.
+
+| Order ID |
+| --- |
+| 1002 |
+
+### 3. `ALL(Orders[Order ID])` — return distinct IDs across the Order ID filter
+
+`ALL` removes the filter on `Orders[Order ID]`. Because this example has no other filters, all three distinct order IDs appear. Filters on other columns, such as `Region`, would still apply.
+
+| Order ID |
+| --- |
+| 1001 |
+| 1002 |
+| 1003 |
+
+### Verify it in Power BI Desktop
+
+Create these as three separate measures and add them to cards. Change the `Order ID` slicer to see how the counts respond.
+
+```dax
+Visible Order Lines =
+    // Count every visible row, including multiple lines for the same order.
+    COUNTROWS(Orders)
+```
+
+```dax
+Visible Order IDs =
+    // Count each visible order ID once.
+    COUNTROWS(VALUES(Orders[Order ID]))
+```
+
+```dax
+Order IDs Ignoring ID Filter =
+    // Count distinct IDs after removing the filter on Order ID.
+    COUNTROWS(ALL(Orders[Order ID]))
+```
+
+| Slicer selection | `COUNTROWS(Orders)` | `COUNTROWS(VALUES(...))` | `COUNTROWS(ALL(...))` |
+| --- | ---: | ---: | ---: |
+| No selection | 4 | 3 | 3 |
+| Order `1002` | 2 | 1 | 3 |
+
+**Key takeaway**
+
+Use `Orders` to examine each **order line**. Use `VALUES(Orders[Order ID])` to examine each **visible order** once. Use `ALL(Orders[Order ID])` when you want to compare the selected order with **other orders**, as in your `RANKX` example.
+
+<!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{purple}{\text{B. The FILTER function}}$$
 
 `FILTER` evaluates a condition for each row of a table and returns a table containing the rows that pass. The result has the same columns as the input. You can display it as a calculated table or pass it to another function, such as `COUNTROWS` or `RANKX`.
