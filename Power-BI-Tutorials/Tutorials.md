@@ -54,6 +54,7 @@ comment
   - [B. Create Calculated Columns](#colorpurpletextB-Create-Calculated-Columns)
   - [B. The RANKX function](#colorpurpletextB-The-RANKX-function)
   - [B. ALL(Orders) in DAX](#colorpurpletextB-ALLOrdersOrder-ID)
+  - [Row Context in DAX](#colorpurpletextRow-Context-in-DAX)
   - [B. The FILTER function](#colorpurpletextB-The-FILTER-function)
   - [B. Create Quick Measures](#colorpurpletextB-Create-Quick-Measures)
   - [B. Create Measures](#colorpurpletextB-Create-Measures)
@@ -1671,6 +1672,97 @@ Order IDs Ignoring ID Filter =
 **Key takeaway**
 
 Use `Orders` to examine each **order line**. Use `VALUES(Orders[Order ID])` to examine each **visible order** once. Use `ALL(Orders[Order ID])` when you want to compare the selected order with **other orders**, as in your `RANKX` example.
+<!-----------------------------------------------------------------------------------------><hr /> 
+# $$\color{purple}{\text{Row Context in DAX}}$$
+
+**Row context** means DAX has a **current row** while it evaluates an expression. A calculated column automatically provides row context for each row in its table.
+
+For example, `Orders[Order ID]` refers to the `Order ID` column in the `Orders` table. When you use that reference in a calculated column, the current row determines **which order ID** DAX reads.
+
+## 1. How DAX reads the current row
+
+Suppose the `Orders` table contains these three rows.
+
+| Order ID | Product | Quantity | Unit Price |
+|---|---|---:|---:|
+| 101 | Chair | 2 | $150 |
+| 102 | Lamp | 1 | $100 |
+| 103 | Desk | 3 | $200 |
+
+Think of placing your finger on the **Lamp** row. While your finger is there, `Orders[Order ID]` returns `102`, `Orders[Quantity]` returns `1`, and `Orders[Unit Price]` returns `$100`. Each reference reads from the same row.
+
+Now create a calculated column called `Line Amount`.
+
+```dax
+Line Amount =
+    // Read the quantity and unit price from the current row.
+    Orders[Quantity] * Orders[Unit Price]
+```
+
+| Current row | Calculation | Line Amount |
+|---|---:|---:|
+| Chair | 2 × $150 | $300 |
+| Lamp | 1 × $100 | $100 |
+| Desk | 3 × $200 | $600 |
+
+The formula stays the same for every row. The result changes because the **current row** changes. You can leave `Order ID` out of the formula because the calculated column already supplies the row context.
+
+## 2. Why `Orders[Quantity]` and `SUM(Orders[Quantity])` give different results
+
+Create these two calculated columns in the same `Orders` table.
+
+```dax
+Current Row Quantity =
+    // Read the quantity from the current row.
+    Orders[Quantity]
+```
+
+```dax
+Total Quantity =
+    // Add the quantities from all three rows in this example.
+    SUM(Orders[Quantity])
+```
+
+| Product | Current Row Quantity | Total Quantity |
+|---|---:|---:|
+| Chair | 2 | 6 |
+| Lamp | 1 | 6 |
+| Desk | 3 | 6 |
+
+Why does the **Lamp** row show both `1` and `6`?
+
+- `Orders[Quantity]` reads a single value from the current row. The Lamp row contains `1`.
+- `SUM(Orders[Quantity])` adds the values in the column under the current **filter context**. Row context alone does not filter the table down to the Lamp row. All three rows contribute, so the result is `2 + 1 + 3 = 6`.
+
+## 3. How row context and filter context work together in a measure
+
+Imagine a Power BI report with a **slicer** that lets you select products and a **card** that displays total sales. You select **Chair** and **Lamp** in the slicer. The card uses this measure.
+
+```dax
+Total Sales =
+    SUMX(
+        // The slicer determines which Orders rows qualify.
+        Orders,
+
+        // Evaluate this expression once for each qualifying row.
+        Orders[Quantity] * Orders[Unit Price]
+    )
+```
+
+`SUMX` is an **iterator**. Its first argument supplies the table to visit. Its second argument supplies the expression to evaluate for each row.
+
+1. **Filter context** determines which rows qualify. The slicer selection leaves the Chair and Lamp rows.
+2. **Row context** lets `SUMX` read each product's quantity and price together. The Chair row gives `2 × $150 = $300`. The Lamp row gives `1 × $100 = $100`.
+3. `SUMX` adds the two amounts. The **card displays $400**.
+
+Here, *two visible rows* means that two rows qualify for the calculation. The card itself shows one number.
+
+## Key takeaway
+
+| Concept | Question it answers | Example |
+|---|---|---|
+| **Row context** | Which row am I reading right now? | On the Lamp row, `Orders[Order ID]` returns `102`. |
+| **Filter context** | Which rows qualify for this calculation? | Selecting Chair and Lamp in the slicer leaves two qualifying rows. |
 
 <!-----------------------------------------------------------------------------------------><hr /> 
 # $$\color{purple}{\text{B. The FILTER function}}$$
