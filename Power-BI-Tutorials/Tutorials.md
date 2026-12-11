@@ -72,7 +72,8 @@ comment
 - [A. First](#colororangetextA-First)   
 - [...........](#colororangetext........... )   
 - [B. First](#colorpurpletextB-First)   
-- [...........](#colorpurpletext........... )   
+- [...........](#colorpurpletext........... )
+- [Quick Reference](#colorpurpletextQuick-Reference)
 - [Terminology](#colororangetextTerminology)   
 - [22222. The Promise-Based ,`async/await` (Pattern) in Node.js](#22222-The-Promise-Based-asyncawait-Pattern-in-Nodejs)   
 
@@ -1923,6 +1924,84 @@ Before writing the condition, ask **“What does one row of my input table repre
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> 
+<hr />
+<!-----------------------------------------------------------------------------------------><hr /> 
+
+<a name="quick-reference"></a> 
+# $$\color{purple}{\text{Quick Reference}}$$
+
+- [Key takeaway: Term or DAX expression](#Key-takeaway-Term-or-DAX-expression)
+- [Key takeaway: fetch](#Key-takeaway-fetch)
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+### Key takeaway: Term or DAX expression
+
+| Term or DAX expression | Definition | Example |
+|---|---|---|
+| **Slicer** | A report visual that lets the reader select values to filter the data. | The reader selects `1002` in the Order ID slicer. |
+| **Filter** | A condition that determines which data qualifies. | Selecting `1002` creates the condition `Orders[Order ID] = 1002`. |
+| **Filter context** | The full set of filter conditions in effect when DAX evaluates a calculation. | If the slicer is the only filter, all lines belonging to order `1002` qualify. |
+| **Visible rows** | The rows that satisfy the current filter context. | If order `1002` contains a Chair line and a Lamp line, both rows qualify. One selected order gives **two visible rows**. |
+| **Measure** | A named DAX calculation evaluated in the current filter context. | `[Total Sales]` calculates `$300 + $100 = $400` for the selected order. |
+| **Card** | A report visual that displays a summary value. | The card displays **$400**. Both order lines contribute to that one number. |
+| `Orders` | A table reference that supplies all columns and all rows visible in the current filter context. | With `1002` selected, `Orders` supplies both the Chair and Lamp lines, including their quantities and prices. |
+| `VALUES(Orders[Order ID])` | Returns a one-column table of distinct order IDs visible in the current filter context. | Both visible lines have ID `1002`, so the result contains **one row** with `1002`. |
+| `ALL(Orders[Order ID])` | Returns a one-column table of distinct order IDs after removing the filter on `Orders[Order ID]`. Filters on other columns still apply. | If the table contains `1001`, `1002`, and `1003`, and the Order ID slicer is the only filter, all three IDs appear. |
+| `SUMX(table, expression)` | An iterator that evaluates an expression for each row of its first argument and sums the results. | `SUMX(Orders, Orders[Quantity] * Orders[Unit Price])` calculates each visible line's amount, then adds the amounts. |
+
+**Key takeaway:** The reader selects an order in the **slicer**, the **filter context** determines which order lines qualify, the **measure** calculates their total, and the **card** displays the result.
+<!-----------------------------------------------------------------------------------------><hr /> 
+### Key takeaway: fetch
+
+
+
+
+
+
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+<br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> 
+<hr />
+
+<!-----------------------------------------------------------------------------------------><hr />
+<a name="cheat-sheet"></a>
+# $$\color{green}{\text{Cheat sheet}}$$
+
+
 <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> 
 <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> 
 
@@ -1964,7 +2043,3 @@ Insert an emoji On Windows, press: `Windows key + .`
 | Paragraph   | Text        | And more      |
 
 ![TheEnd](images/TheEnd.jpeg)
-
-
-
-
