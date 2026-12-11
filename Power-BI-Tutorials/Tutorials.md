@@ -1663,8 +1663,15 @@ Order IDs Ignoring ID Filter =
     // Count distinct IDs after removing the filter on Order ID.
     COUNTROWS(ALL(Orders[Order ID]))
 ```
+| Order ID | Product | Sales |
+| --- | --- | ---: |
+| 1001 | Desk | $500 |
+| 1002 | Chair | $300 |
+| 1002 | Lamp | $100 |
+| 1003 | Shelf | $300 |
 
-| Slicer selection | `COUNTROWS(Orders)` | `COUNTROWS(VALUES(...))` | `COUNTROWS(ALL(...))` |
+
+| Slicer selection | `COUNTROWS(Orders)` | `COUNTROWS(VALUES(Orders[Order ID]))` | `COUNTROWS(ALL(Orders[Order ID]))` |
 | --- | ---: | ---: | ---: |
 | No selection | 4 | 3 | 3 |
 | Order `1002` | 2 | 1 | 3 |
