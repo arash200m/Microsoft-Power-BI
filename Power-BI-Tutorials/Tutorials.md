@@ -1097,7 +1097,7 @@ DAX context enables you to perform dynamic analysis, in which the results of a f
 - Working with Time Intelligence Functions and Key Performance Indicators
 
 <!-----------------------------------------------------------------------------------------><hr /> 
-# $$\color{purple}{\text{B. Create Calculated Tables}$$
+# $$\color{purple}{\text{B. Create Calculated Tables}}$$
 🕥 02:40:00
 
 We're going to start by using the distinct function in DAX to create a calculated table that will return one column of all of the distinct order IDs from the orders table.
