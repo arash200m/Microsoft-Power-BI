@@ -1965,6 +1965,10 @@ Before writing the condition, ask **“What does one row of my input table repre
 # $$\color{purple}{\text{Quick Reference}}$$
 
 - [Key takeaway: Term or DAX expression](#Key-takeaway-Term-or-DAX-expression)
+- [Key takeaway: DATEDIFF](#Key-takeaway-DATEDIFF)
+- [Key takeaway: Distinct](#Key-takeaway-Distinct)
+- [Key takeaway: fetch](#Key-takeaway-fetch)
+- [Key takeaway: fetch](#Key-takeaway-fetch)
 - [Key takeaway: fetch](#Key-takeaway-fetch)
 
 <!-----------------------------------------------------------------------------------------><hr /> 
@@ -1985,7 +1989,41 @@ Before writing the condition, ask **“What does one row of my input table repre
 
 **Key takeaway:** The reader selects an order in the **slicer**, the **filter context** determines which order lines qualify, the **measure** calculates their total, and the **card** displays the result.
 <!-----------------------------------------------------------------------------------------><hr /> 
+### Key takeaway: DATEDIFF
+```dax
+Days to Ship =
+    DATEDIFF(
+        Orders[Order Date],  // Start date for this row
+        Orders[Ship Date],   // End date for this row
+        DAY                  // Count calendar-day boundaries
+    )
+```
+<!-----------------------------------------------------------------------------------------><hr /> 
+### Key takeaway: Distinct
+```dax
+Distinct Orders =
+    // Return a one-column table with one row per distinct Order ID.
+    DISTINCT(Orders[Order ID])
+```
+<!-----------------------------------------------------------------------------------------><hr /> 
 ### Key takeaway: fetch
+
+
+<!-----------------------------------------------------------------------------------------><hr /> 
+### Key takeaway: fetch
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
